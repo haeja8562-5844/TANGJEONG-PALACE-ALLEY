@@ -96,7 +96,7 @@
   },
   {
     "id": 6,
-    "name": "냉삼 한상차림",
+    "name": "W냉삼",
     "catKey": "food",
     "catLabel": "음식점",
     "addr": "탕정면로8번길 33-12",
@@ -110,7 +110,7 @@
     "hasRes": true,
     "isTrapalace": false,
     "icon": "🥓",
-    "subTag": "급랭 삼겹살·볶음밥 전문",
+    "subTag": "냉삼 한상차림",
     "keywords": "삼겹살 고깃집 돼지고기 회식"
   },
   {
