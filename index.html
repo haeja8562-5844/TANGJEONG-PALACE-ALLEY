@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>탕정팰리스골목형상가 | 한눈에 보는 상가 가이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #eef2f7;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+  <div class="w-full max-w-[480px] bg-[#f8fafc] min-h-screen shadow-xl relative pb-24">
+    
+    <!-- 상단 다국어 안내 바 -->
+    <header class="bg-[#0f172a] text-white px-4 pt-2.5 pb-3 sticky top-0 z-30 shadow-md">
+      <div class="flex items-center justify-between mb-1.5">
+        <div class="flex items-center gap-1.5 text-[11px] text-slate-300 font-medium">
+          <span>🌐</span>
+          <span>다국어 안내 (Language)</span>
+        </div>
+        <span class="text-[11px] text-slate-400">충남 아산 탕정면로 일대</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button onclick="setLanguage('ko')" data-lang="ko" class="lang-btn bg-[#2563eb] text-white text-xs font-bold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+          <span>🇰🇷</span><span>한국어</span>
+        </button>
+        <button onclick="setLanguage('en')" data-lang="en" class="lang-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+          <span>🇺🇸</span><span>English</span>
+        </button>
+        <button onclick="setLanguage('ja')" data-lang="ja" class="lang-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+          <span>🇯🇵</span><span>日本語</span>
+        </button>
+        <button onclick="setLanguage('zh')" data-lang="zh" class="lang-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+          <span>🇨🇳</span><span>中文</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 히어로 카드 영역 -->
+    <section class="bg-white px-4 pt-4 pb-4 rounded-b-3xl shadow-sm border-b border-slate-200/70">
+      <div class="flex items-center gap-3.5">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 46V26L32 15L50 26V46H14Z" fill="white" fill-opacity="0.18" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M26 46V33H38V46" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="24" r="3" fill="white"/>
+          </svg>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <h1 id="heroTitle" class="text-[20px] font-black tracking-tight text-slate-900 leading-tight">탕정팰리스골목형상가</h1>
+          <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+            <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 text-[11px] font-bold px-2 py-0.5 rounded-md">
+              🛍️ <span id="heroBadge">총 <strong id="totalCountText">0</strong>개 입점 상가 한눈에 보기</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 상단 요약 통계 칩 -->
+      <div class="grid grid-cols-4 gap-1.5 mt-3.5" id="summaryChips"></div>
+
+      <!-- 오늘 뭐 먹지? 랜덤 추천 배너 -->
+      <button onclick="openRandomPicker()" class="w-full mt-3 bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 hover:from-amber-100/80 hover:to-orange-100/80 border border-amber-200/90 rounded-2xl p-2.5 flex items-center justify-between text-left transition active:scale-[0.99] shadow-xs">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-white border border-amber-200 flex items-center justify-center text-xl shadow-xs shrink-0">
+            🎲
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-amber-700" id="randomSub">메뉴·매장 고민될 때!</div>
+            <div id="randomTitle" class="text-[13px] font-extrabold text-slate-900">오늘 어디 가지? 랜덤 매장 뽑기</div>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-bold shrink-0">뽑기 ›</span>
+      </button>
+    </section>
+
+    <!-- 검색 및 시각적 카테고리 타일 그리드 -->
+    <section class="px-4 pt-4">
+      <!-- 검색창 (품목 키워드 검색 강조) -->
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          oninput="handleSearch()"
+          placeholder="무엇을 찾으세요? (예: 삼겹살, 치킨, 떡, 커피, 미용실, 약국)"
+          class="w-full bg-white border-2 border-slate-200 focus:border-blue-600 rounded-2xl pl-10 pr-9 py-2.5 text-[13px] font-medium text-slate-900 placeholder:text-slate-400 outline-none shadow-xs transition"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 text-slate-600 text-xs items-center justify-center">✕</button>
+      </div>
+
+      <!-- 한눈에 보는 업종별 아이콘 그리드 (가로 스크롤 대신 4열 그리드로 즉시 인지) -->
+      <div class="grid grid-cols-4 gap-1.5 mt-3" id="categoryGrid"></div>
+
+      <!-- 편의시설/구역 필터 + 정렬 바 -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 pb-1" id="facilityFilters"></div>
+    </section>
+
+    <!-- 결과 리스트 헤더 & 정렬 -->
+    <div class="px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <h2 class="text-sm font-black text-slate-900">
+          <span id="listHeadingLabel">전체 매장</span> <span class="text-blue-600" id="filteredCount">0</span><span id="unitText">곳</span>
+        </h2>
+        <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">
+          초기화 ✕
+        </button>
+      </div>
+
+      <select id="sortSelect" onchange="renderStores()" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-700 outline-none cursor-pointer">
+        <option value="default">기본 순번순</option>
+        <option value="name">가나다순</option>
+        <option value="group">단체석 우선</option>
+      </select>
+    </div>
+
+    <!-- 고시인성 매장 카드 리스트 -->
+    <main id="storeList" class="px-4 space-y-2.5">
+      <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-400 text-sm">
+        상가 정보를 불러오는 중입니다...
+      </div>
+    </main>
+
+    <!-- 하단 퀵 안내 바 + 맨 위로 버튼 -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-4 flex items-center justify-between pointer-events-none z-20">
+      <div class="flex gap-1.5 pointer-events-auto shadow-lg rounded-full bg-slate-900/90 backdrop-blur-xs p-1 border border-slate-700">
+        <button onclick="openInfoModal('notice')" class="text-white text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-slate-800 transition">📢 상가안내</button>
+        <button onclick="openInfoModal('map')" class="text-white text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-slate-800 transition">🗺️ 오시는길</button>
+        <button onclick="openInfoModal('benefit')" class="text-amber-300 text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-slate-800 transition">🎁 온누리혜택</button>
+      </div>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="맨 위로" class="pointer-events-auto w-10 h-10 rounded-full bg-white border border-slate-300 shadow-lg flex items-center justify-center text-slate-800 font-bold hover:bg-slate-50 active:scale-95 transition">
+        ↑
+      </button>
+    </div>
+  </div>
+
+  <!-- 매장 상세 모달 -->
+  <div id="detailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-[2px] hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-pop max-h-[88vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- 랜덤 뽑기 & 안내 모달 -->
+  <div id="infoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-[2px] hidden items-center justify-center z-50 p-4" onclick="closeModalOnBackdrop(event, 'infoModal')">
+    <div class="bg-white w-full max-w-[420px] rounded-3xl p-5 shadow-2xl animate-pop">
+      <div id="infoModalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    let STORES_DATA = [];
+    let currentLang = 'ko';
+    let selectedCategory = 'all';
+    let activeFacilities = new Set();
+
+    const I18N = {
+      ko: {
+        title: '탕정팰리스골목형상가',
+        randomSub: '메뉴·매장 고민될 때!',
+        randomTitle: '오늘 어디 가지? 랜덤 매장 뽑기',
+        searchPlaceholder: '무엇을 찾으세요? (예: 삼겹살, 치킨, 떡, 커피, 미용실, 약국)',
+        unit: '곳',
+        call: '전화걸기',
+        copyAddr: '주소복사',
+        naverMap: '네이버지도',
+        hours: '영업시간',
+        parking: '주차여부',
+        group: '단체석',
+        res: '예약여부',
+        addr: '상세주소',
+        phone: '전화번호'
+      },
+      en: {
+        title: 'Tangjeong Palace Alley Market',
+        randomSub: 'Not sure where to go?',
+        randomTitle: 'Random Store Picker',
+        searchPlaceholder: 'Search items or stores (e.g. BBQ, Chicken, Coffee, Pharmacy)',
+        unit: ' stores',
+        call: 'Call',
+        copyAddr: 'Copy Addr',
+        naverMap: 'Naver Map',
+        hours: 'Hours',
+        parking: 'Parking',
+        group: 'Group Seats',
+        res: 'Reservation',
+        addr: 'Address',
+        phone: 'Phone'
+      },
+      ja: {
+        title: '湯井パレス路地型商店街',
+        randomSub: 'お店選びに迷ったら！',
+        randomTitle: '今日どこ行く？ランダム店舗選び',
+        searchPlaceholder: '何をお探しですか？（例：焼肉、チキン、カフェ、美容室）',
+        unit: '店舗',
+        call: '電話する',
+        copyAddr: '住所コピー',
+        naverMap: 'Naver地図',
+        hours: '営業時間',
+        parking: '駐車場',
+        group: '団体席',
+        res: '予約可否',
+        addr: '住所',
+        phone: '電話番号'
+      },
+      zh: {
+        title: '汤井宫殿胡同型商店街',
+        randomSub: '不知道去哪家店？',
+        randomTitle: '今天去哪儿？随机抽取店铺',
+        searchPlaceholder: '想找什么？（例如：烤肉、炸鸡、咖啡、美发、药店）',
+        unit: '家',
+        call: '拨打电话',
+        copyAddr: '复制地址',
+        naverMap: 'Naver地图',
+        hours: '营业时间',
+        parking: '停车信息',
+        group: '团体包间',
+        res: '预约服务',
+        addr: '详细地址',
+        phone: '联系电话'
+      }
+    };
+
+    // 4열 그리드에 딱 떨어지는 7개 업종 + 전체
+    const CATEGORY_META = [
+      { key: 'all', label: '전체보기', icon: '🏪' },
+      { key: 'food', label: '음식점', icon: '🍽️' },
+      { key: 'pub', label: '치킨·주점', icon: '🍗' },
+      { key: 'cafe', label: '카페·디저트', icon: '☕' },
+      { key: 'mart', label: '마트·떡·빵', icon: '🛒' },
+      { key: 'life', label: '뷰티·약국·생활', icon: '💇' },
+      { key: 'edu', label: '학원·교육', icon: '📚' }
+    ];
+
+    const FACILITY_META = [
+      { key: 'group', label: '단체석 완비', icon: '👥', check: s => s.hasGroup },
+      { key: 'parking', label: '주차 가능', icon: '🅿️', check: s => s.hasParking },
+      { key: 'res', label: '예약 가능', icon: '📅', check: s => s.hasRes },
+      { key: 'trapalace', label: '트라팰리스상가', icon: '🏢', check: s => s.isTrapalace }
+    ];
+
+    // 업종별 컬러 테마 (좌측 포인트 바 + 아이콘 배경 + 취급품목 배지 색상)
+    const CAT_STYLES = {
+      food: {
+        bar: 'bg-orange-500',
+        iconBg: 'bg-orange-50 border-orange-200/80',
+        tagBg: 'bg-orange-50 text-orange-700 border-orange-200',
+        catText: 'text-orange-600'
+      },
+      pub: {
+        bar: 'bg-amber-500',
+        iconBg: 'bg-amber-50 border-amber-200/80',
+        tagBg: 'bg-amber-50 text-amber-800 border-amber-200',
+        catText: 'text-amber-700'
+      },
+      cafe: {
+        bar: 'bg-emerald-500',
+        iconBg: 'bg-emerald-50 border-emerald-200/80',
+        tagBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        catText: 'text-emerald-600'
+      },
+      mart: {
+        bar: 'bg-blue-500',
+        iconBg: 'bg-blue-50 border-blue-200/80',
+        tagBg: 'bg-blue-50 text-blue-700 border-blue-200',
+        catText: 'text-blue-600'
+      },
+      life: {
+        bar: 'bg-purple-500',
+        iconBg: 'bg-purple-50 border-purple-200/80',
+        tagBg: 'bg-purple-50 text-purple-700 border-purple-200',
+        catText: 'text-purple-600'
+      },
+      edu: {
+        bar: 'bg-indigo-500',
+        iconBg: 'bg-indigo-50 border-indigo-200/80',
+        tagBg: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        catText: 'text-indigo-600'
+      }
+    };
+
+    async function loadStoresData() {
+      try {
+        const response = await fetch('./stores.json?v=' + new Date().getTime());
+        if (!response.ok) throw new Error('데이터 로드 실패');
+        STORES_DATA = await response.json();
+        initUI();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('storeList').innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-red-100">
+            <div class="text-3xl mb-2">⚠️</div>
+            <div class="text-sm font-bold text-slate-800">stores.json 파일을 불러오지 못했습니다.</div>
+            <div class="text-xs text-slate-500 mt-1">index.html과 같은 폴더에 stores.json 파일을 함께 업로드해 주세요.</div>
+          </div>
+        `;
+      }
+    }
+
+    function initUI() {
+      document.getElementById('totalCountText').textContent = STORES_DATA.length;
+      renderSummaryChips();
+      renderCategoryGrid();
+      renderFacilityFilters();
+      renderStores();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.className = 'lang-btn bg-[#2563eb] text-white text-xs font-bold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition';
+        } else {
+          btn.className = 'lang-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition';
+        }
+      });
+
+      document.getElementById('heroTitle').textContent = t.title;
+      document.getElementById('randomSub').textContent = t.randomSub;
+      document.getElementById('randomTitle').textContent = t.randomTitle;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('unitText').textContent = t.unit;
+      renderStores();
+    }
+
+    function renderSummaryChips() {
+      const total = STORES_DATA.length;
+      const foodPubCount = STORES_DATA.filter(s => s.catKey === 'food' || s.catKey === 'pub').length;
+      const cafeMartCount = STORES_DATA.filter(s => s.catKey === 'cafe' || s.catKey === 'mart').length;
+      const groupCount = STORES_DATA.filter(s => s.hasGroup).length;
+
+      const items = [
+        { label: '전체 상가', val: `${total}곳`, action: () => resetAllFilters() },
+        { label: '식사·주점', val: `${foodPubCount}곳`, action: () => selectCategory('food') },
+        { label: '카페·마트', val: `${cafeMartCount}곳`, action: () => selectCategory('cafe') },
+        { label: '단체석완비', val: `${groupCount}곳`, action: () => { activeFacilities.clear(); activeFacilities.add('group'); renderFacilityFilters(); renderStores(); } }
+      ];
+
+      document.getElementById('summaryChips').innerHTML = items.map((item, idx) => `
+        <button onclick="summaryClick(${idx})" class="bg-slate-50 hover:bg-blue-50 border border-slate-200/80 rounded-xl py-2 px-1.5 text-center transition">
+          <div class="text-[10px] font-semibold text-slate-500">${item.label}</div>
+          <div class="text-xs font-black text-slate-900 mt-0.5">${item.val}</div>
+        </button>
+      `).join('');
+
+      window.summaryClick = idx => items[idx].action();
+    }
+
+    // 4열 아이콘 카테고리 그리드 (한눈에 업종 인지)
+    function renderCategoryGrid() {
+      const container = document.getElementById('categoryGrid');
+      container.innerHTML = CATEGORY_META.map(cat => {
+        const count = cat.key === 'all'
+          ? STORES_DATA.length
+          : STORES_DATA.filter(s => s.catKey === cat.key).length;
+        const isActive = selectedCategory === cat.key;
+        return `
+          <button onclick="selectCategory('${cat.key}')" class="py-2 px-1 rounded-xl border text-center transition flex flex-col items-center justify-center ${
+            isActive
+              ? 'bg-[#0f172a] text-white border-[#0f172a] shadow-sm'
+              : 'bg-white text-slate-700 border-slate-200/90 hover:bg-slate-50'
+          }">
+            <span class="text-base leading-none">${cat.icon}</span>
+            <span class="text-[11px] font-bold mt-1 tracking-tight truncate w-full">${cat.label}</span>
+            <span class="text-[10px] font-semibold ${isActive ? 'text-blue-300' : 'text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFacilityFilters() {
+      const container = document.getElementById('facilityFilters');
+      container.innerHTML = FACILITY_META.map(f => {
+        const count = STORES_DATA.filter(f.check).length;
+        const isActive = activeFacilities.has(f.key);
+        return `
+          <button onclick="toggleFacility('${f.key}')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition border ${
+            isActive
+              ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+          }">
+            <span>${f.icon}</span>
+            <span>${f.label}</span>
+            <span class="${isActive ? 'text-blue-100' : 'text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(key) {
+      selectedCategory = key;
+      renderCategoryGrid();
+      renderStores();
+    }
+
+    function toggleFacility(key) {
+      if (activeFacilities.has(key)) {
+        activeFacilities.delete(key);
+      } else {
+        activeFacilities.add(key);
+      }
+      renderFacilityFilters();
+      renderStores();
+    }
+
+    function handleSearch() {
+      const val = document.getElementById('searchInput').value.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (val.length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      renderStores();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = 'all';
+      activeFacilities.clear();
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'default';
+      handleSearch();
+      renderCategoryGrid();
+      renderFacilityFilters();
+      renderStores();
+    }
+
+    function renderStores() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = STORES_DATA.filter(store => {
+        if (selectedCategory !== 'all' && store.catKey !== selectedCategory) return false;
+        for (const fKey of activeFacilities) {
+          const meta = FACILITY_META.find(m => m.key === fKey);
+          if (meta && !meta.check(store)) return false;
+        }
+        if (keyword) {
+          const target = `${store.name} ${store.catLabel} ${store.subTag || ''} ${store.keywords || ''} ${store.addr} ${store.hours}`.toLowerCase();
+          if (!target.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+      } else if (sortBy === 'group') {
+        filtered.sort((a, b) => (b.hasGroup ? 1 : 0) - (a.hasGroup ? 1 : 0) || a.id - b.id);
+      } else {
+        filtered.sort((a, b) => a.id - b.id);
+      }
+
+      const catObj = CATEGORY_META.find(c => c.key === selectedCategory);
+      document.getElementById('listHeadingLabel').textContent = selectedCategory === 'all' ? '전체 매장' : catObj.label;
+      document.getElementById('filteredCount').textContent = filtered.length;
+
+      const hasFilter = selectedCategory !== 'all' || activeFacilities.size > 0 || keyword.length > 0;
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilter);
+
+      const listEl = document.getElementById('storeList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+            <div class="text-3xl mb-2">🔎</div>
+            <div class="text-sm font-bold text-slate-800">조건에 맞는 상가가 없습니다</div>
+            <div class="text-xs text-slate-500 mt-1">다른 품목명이나 필터로 검색해 보세요.</div>
+            <button onclick="resetAllFilters()" class="mt-4 bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded-xl">전체 상가 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(store => {
+        const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
+        const storeIcon = store.icon || '🏪';
+        const subTag = store.subTag || store.catLabel;
+
+        return `
+        <article onclick="openStoreDetail(${store.id})" class="bg-white hover:border-blue-400 active:scale-[0.99] rounded-2xl border border-slate-200/90 shadow-xs transition cursor-pointer overflow-hidden flex">
+          <!-- 좌측 업종 컬러 인디케이터 -->
+          <div class="w-1.5 shrink-0 ${style.bar}"></div>
+
+          <div class="p-3.5 flex-1 min-w-0">
+            <div class="flex items-start gap-3">
+              <!-- 좌측 대형 업종/품목 아이콘 썸네일 -->
+              <div class="w-13 h-13 w-[52px] h-[52px] rounded-2xl border ${style.iconBg} flex flex-col items-center justify-center shrink-0">
+                <span class="text-2xl leading-none">${storeIcon}</span>
+                <span class="text-[9px] font-extrabold ${style.catText} mt-1 tracking-tighter">${store.catLabel.split('·')[0]}</span>
+              </div>
+
+              <!-- 중앙 핵심 정보: 상호명 + 무엇을 파는 곳인지(subTag) -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <h3 class="text-[16px] font-black text-slate-900 truncate">${store.name}</h3>
+                  ${store.phone ? `
+                    <a href="tel:${store.phone}" onclick="event.stopPropagation()" aria-label="전화하기" class="shrink-0 w-7 h-7 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center text-xs transition">
+                      📞
+                    </a>
+                  ` : ''}
+                </div>
+
+                <!-- 한눈에 보는 취급 품목/특징 강조 태그 -->
+                <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${style.tagBg}">
+                    ${subTag}
+                  </span>
+                  ${store.isTrapalace ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">트라팰리스</span>' : ''}
+                </div>
+
+                <!-- 위치 & 영업시간 1줄 요약 -->
+                <div class="mt-2 flex items-center gap-2 text-[11px] text-slate-500">
+                  <span class="truncate">📍 ${store.addr.replace('아산시 ', '')}</span>
+                  <span class="text-slate-300">|</span>
+                  <span class="shrink-0 font-semibold text-slate-700">⏰ ${store.hours}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 하단 편의시설 요약 뱃지 -->
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${store.hasParking ? 'bg-sky-50 text-sky-700' : 'bg-slate-100 text-slate-400'}">
+                  🅿️ ${store.parking}
+                </span>
+                ${store.hasGroup ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">👥 단체 ${store.group}</span>` : ''}
+                ${store.hasRes ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">📅 예약 ${store.res}</span>` : ''}
+              </div>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">상세보기 ›</span>
+            </div>
+          </div>
+        </article>
+      `}).join('');
+    }
+
+    function openStoreDetail(id) {
+      const store = STORES_DATA.find(s => s.id === id);
+      if (!store) return;
+      const t = I18N[currentLang];
+      const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
+      const mapQuery = encodeURIComponent('충남 아산시 ' + store.addr + ' ' + store.name);
+
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl border ${style.iconBg} flex items-center justify-center text-3xl shrink-0">
+              ${store.icon || '🏪'}
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${style.tagBg}">${store.subTag || store.catLabel}</span>
+              <h2 class="text-xl font-black text-slate-900 mt-1">${store.name}</h2>
+            </div>
+          </div>
+          <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <div class="mt-4 bg-slate-50 rounded-2xl p-4 space-y-3 text-xs border border-slate-100">
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-500 font-medium shrink-0">📍 ${t.addr}</span>
+            <span class="text-slate-900 font-bold text-right">${store.addr}</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-500 font-medium shrink-0">⏰ ${t.hours}</span>
+            <span class="text-slate-900 font-bold text-right">${store.hours}</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-500 font-medium shrink-0">🅿️ ${t.parking}</span>
+            <span class="text-slate-900 font-bold text-right">${store.parking}</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-500 font-medium shrink-0">👥 ${t.group}</span>
+            <span class="text-slate-900 font-bold text-right">${store.group}</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-500 font-medium shrink-0">📅 ${t.res}</span>
+            <span class="text-slate-900 font-bold text-right">${store.res}</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-500 font-medium shrink-0">📞 ${t.phone}</span>
+            <span class="text-blue-600 font-extrabold text-right">${store.phone || '-'}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <a href="tel:${store.phone}" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1 transition">
+            <span>📞</span><span>${t.call}</span>
+          </a>
+          <button onclick="copyAddress('${store.addr.replace(/'/g, "\'")}')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1 transition">
+            <span>📋</span><span>${t.copyAddr}</span>
+          </button>
+          <a href="https://map.naver.com/v5/search/${mapQuery}" target="_blank" rel="noopener noreferrer" class="bg-[#03c75a] hover:opacity-95 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1 transition">
+            <span>🗺️</span><span>${t.naverMap}</span>
+          </a>
+        </div>
+      `;
+      openModal('detailModal');
+    }
+
+    function copyAddress(addr) {
+      navigator.clipboard.writeText('충남 아산시 ' + addr).then(() => {
+        alert('주소가 복사되었습니다:\n충남 아산시 ' + addr);
+      });
+    }
+
+    function openRandomPicker() {
+      const candidates = STORES_DATA.filter(s => s.catKey === 'food' || s.catKey === 'pub' || s.catKey === 'cafe');
+      if (candidates.length === 0) return;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      const style = CAT_STYLES[pick.catKey] || CAT_STYLES.food;
+
+      document.getElementById('infoModalContent').innerHTML = `
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border ${style.iconBg} text-4xl mb-2">${pick.icon || '🎲'}</div>
+          <div class="text-xs font-bold text-amber-600">오늘의 추천 매장!</div>
+          <h3 class="text-xl font-black text-slate-900 mt-1">${pick.name}</h3>
+          <span class="inline-block mt-1.5 text-xs font-extrabold px-2.5 py-0.5 rounded-md border ${style.tagBg}">${pick.subTag || pick.catLabel}</span>
+          <div class="mt-3 bg-slate-50 rounded-xl p-3 text-xs text-slate-600 space-y-1 text-left">
+            <div>📍 <strong>위치:</strong> ${pick.addr}</div>
+            <div>⏰ <strong>영업시간:</strong> ${pick.hours}</div>
+            <div>👥 <strong>단체석:</strong> ${pick.group} / 🅿️ <strong>주차:</strong> ${pick.parking}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button onclick="openRandomPicker()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl">🔄 다시 뽑기</button>
+            <button onclick="closeModal('infoModal'); openStoreDetail(${pick.id});" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl">상세정보 보기</button>
+          </div>
+          <button onclick="closeModal('infoModal')" class="mt-2.5 text-xs text-slate-400 hover:text-slate-600">닫기</button>
+        </div>
+      `;
+      openModal('infoModal');
+    }
+
+    function openInfoModal(type) {
+      let html = '';
+      if (type === 'notice') {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">📢 탕정팰리스골목형상가 안내</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            충남 아산시 탕정면로 및 삼성트라팰리스 중심상가 일대에 위치한 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 디렉토리입니다.<br><br>
+            • 각 매장 카드의 <strong>아이콘과 품목 태그</strong>만 보셔도 어떤 메뉴와 서비스를 제공하는지 바로 확인하실 수 있습니다.
+          </p>
+        `;
+      } else if (type === 'map') {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">🗺️ 오시는 길 안내</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong>• 중심 구역:</strong> 충남 아산시 탕정면로 37 (트라팰리스 중심상가) 및 탕정면로8번길 일대</p>
+            <a href="https://map.naver.com/v5/search/${encodeURIComponent('충남 아산시 탕정면로 37')}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#03c75a] text-white font-bold py-2.5 rounded-xl mt-3">네이버 지도로 전체 위치 보기</a>
+          </div>
+        `;
+      } else {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">🎁 골목형상점가 온누리 혜택</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p>• <strong>온누리상품권 가맹 혜택:</strong> 골목형상점가 지정에 따라 온누리상품권(지류·모바일·카드형) 사용 및 할인 혜택을 누리실 수 있습니다.</p>
+          </div>
+        `;
+      }
+      document.getElementById('infoModalContent').innerHTML = html;
+      openModal('infoModal');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    loadStoresData();
+  </script>
+</body>
+</html>
