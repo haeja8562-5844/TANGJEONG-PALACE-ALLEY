@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>탕정팰리스골목형상가 | 신규 입점·정보 등록 신청</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 카카오 JavaScript SDK -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     body {
@@ -89,7 +91,6 @@
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">대표 취급 품목 · 한 줄 소개 <span class="text-rose-500">*</span></label>
           <input type="text" id="subTag" required placeholder="예: 숯불 돼지갈비·한우 구이 전문" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-600 rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
-          <p class="text-[11px] text-slate-400 mt-1">손님들이 메뉴판 목록에서 한눈에 볼 수 있는 핵심 소개 문구입니다.</p>
         </div>
 
         <div>
@@ -117,11 +118,11 @@
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">영업시간 <span class="text-rose-500">*</span></label>
-            <input type="text" id="hours" required placeholder="예: 11시-22시" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-600 rounded-xl px-3 py-2.5 text-sm outline-none transition" />
+            <input type="text" id="hours" required placeholder="예: 11시-22시" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-600 rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">브레이크타임</label>
-            <input type="text" id="breakTime" placeholder="없으면 비워두세요" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-600 rounded-xl px-3 py-2.5 text-sm outline-none transition" />
+            <input type="text" id="breakTime" placeholder="없으면 비워두세요" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-600 rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
           </div>
         </div>
       </div>
@@ -176,38 +177,50 @@
 
       <!-- 제출 버튼 -->
       <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-black text-base py-4 rounded-2xl shadow-lg shadow-blue-600/20 transition">
-        작성 완료 및 전달하기
+        작성 완료 및 카톡으로 전송하기
       </button>
     </form>
 
     <!-- 제출 완료 후 표시되는 결과 카드 -->
     <section id="resultSection" class="hidden px-4 pt-4 animate-fade">
-      <div class="bg-white rounded-3xl p-5 shadow-md border border-blue-200">
+      <div class="bg-white rounded-3xl p-5 shadow-md border border-slate-200">
         <div class="text-center">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 text-3xl flex items-center justify-center mx-auto mb-2.5">✅</div>
-          <h2 class="text-lg font-black text-slate-900">매장 정보 작성이 완료되었습니다!</h2>
+          <div class="w-14 h-14 rounded-2xl bg-[#FEE500] text-[#191919] text-3xl flex items-center justify-center mx-auto mb-2.5 shadow-xs">💬</div>
+          <h2 class="text-lg font-black text-slate-900">작성이 완료되었습니다!</h2>
           <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-            아래 <strong>[내용 복사해서 전달하기]</strong> 버튼을 누르신 뒤,<br />상가 담당자 카카오톡이나 문자로 붙여넣기 해주세요.
+            아래 노란색 버튼을 누르면 <strong>카카오톡이 바로 열립니다.</strong><br />상가 담당자를 선택해 전송해 주세요!
           </p>
         </div>
 
         <!-- 점주용 깔끔한 요약 확인표 -->
         <div id="humanSummary" class="mt-4 bg-slate-50 rounded-2xl p-3.5 text-xs space-y-1.5 border border-slate-200/70"></div>
 
-        <!-- 원클릭 복사 & 공유 버튼 -->
+        <!-- 원클릭 카카오톡 전송 및 보조 버튼 -->
         <div class="grid grid-cols-1 gap-2 mt-4">
-          <button onclick="copySubmission()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
-            <span>📋</span>
-            <span>작성 내용 복사해서 담당자에게 전달하기</span>
+          <button onclick="sendToKakao()" class="w-full bg-[#FEE500] hover:brightness-95 active:scale-[0.99] text-[#191919] font-black text-[15px] py-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+            <span>💬</span>
+            <span>카카오톡으로 바로 전송하기</span>
           </button>
-          <button onclick="editAgain()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
-            내용 다시 수정하기
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="sendViaSms()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1 transition">
+              <span>📱</span>
+              <span>문자로 전송</span>
+            </button>
+            <button onclick="copySubmission()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1 transition">
+              <span>📋</span>
+              <span>내용만 복사</span>
+            </button>
+          </div>
+
+          <button onclick="editAgain()" class="w-full text-slate-400 hover:text-slate-600 font-semibold text-xs py-2 mt-1 transition">
+            ← 입력 내용 수정하기
           </button>
         </div>
 
         <!-- 관리자용 자동 변환 JSON 코드 접이식 영역 -->
-        <details class="mt-4 pt-3 border-t border-slate-100">
-          <summary class="text-[11px] font-bold text-slate-400 cursor-pointer select-none">관리자 등록용 데이터 코드 보기 (stores.json)</summary>
+        <details class="mt-3 pt-3 border-t border-slate-100">
+          <summary class="text-[11px] font-bold text-slate-400 cursor-pointer select-none">관리자 등록용 데이터 코드 확인 (stores.json)</summary>
           <pre id="jsonOutput" class="mt-2 bg-slate-900 text-emerald-300 text-[11px] p-3 rounded-xl overflow-x-auto leading-relaxed"></pre>
         </details>
       </div>
@@ -216,12 +229,23 @@
   </div>
 
   <script>
-    // 필요시 아래에 Formspree 주소를 넣으면 제출 즉시 사장님 이메일로도 자동 발송됩니다.
-    // 예: const FORMSPREE_ENDPOINT = "https://formspree.io/f/본인코드";
-    const FORMSPREE_ENDPOINT = "";
+    // =========================================================================
+    // [선택 설정] 카카오 개발자센터(developers.kakao.com)에서 발급받은 JavaScript 키를
+    // 아래 따옴표 안에 넣으시면 카카오톡 전용 메시지 카드 형태로 바로 전송됩니다.
+    // 비워두셔도 스마트폰 기본 공유창을 통해 카카오톡이 바로 실행됩니다!
+    // =========================================================================
+    const KAKAO_JS_KEY = "";
+
+    // [선택 설정] 담당자 휴대폰 번호를 적어두면 '문자로 전송' 클릭 시 수신번호가 자동 입력됩니다.
+    const ADMIN_PHONE = "";
+
+    if (KAKAO_JS_KEY && window.Kakao && !window.Kakao.isInitialized()) {
+      window.Kakao.init(KAKAO_JS_KEY);
+    }
 
     const ICONS = ['🍽️', '🥩', '🍗', '🍣', '🥘', '🥟', '🍜', '☕', '🍡', '🥐', '🍺', '🍶', '💇', '👓', '💊', '🏠', '📚', '🚗', '💐', '🛒'];
     let finalShareText = '';
+    let latestStoreObj = null;
 
     function initIcons() {
       const container = document.getElementById('iconPicker');
@@ -256,7 +280,7 @@
       });
     }
 
-    async function handleSubmit(e) {
+    function handleSubmit(e) {
       e.preventDefault();
 
       const name = document.getElementById('name').value.trim();
@@ -275,7 +299,7 @@
       const keywords = document.getElementById('keywords').value.trim();
       const icon = document.getElementById('icon').value;
 
-      const jsonObj = {
+      latestStoreObj = {
         id: 80,
         name,
         catKey,
@@ -296,7 +320,7 @@
         keywords
       };
 
-      const jsonStr = JSON.stringify(jsonObj, null, 2);
+      const jsonStr = JSON.stringify(latestStoreObj, null, 2);
 
       document.getElementById('humanSummary').innerHTML = `
         <div class="flex justify-between"><span class="text-slate-500">상호명</span><span class="font-bold text-slate-900">${icon} ${name} (${catLabel})</span></div>
@@ -318,26 +342,58 @@
         `• 연락처: ${phone}\n\n` +
         `--- 관리자 등록 코드 ---\n${jsonStr}`;
 
-      if (FORMSPREE_ENDPOINT) {
-        try {
-          await fetch(FORMSPREE_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ storeName: name, summary: finalShareText, json: jsonStr })
-          });
-        } catch (err) {
-          console.error(err);
-        }
-      }
-
       document.getElementById('storeForm').classList.add('hidden');
       document.getElementById('resultSection').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // 모바일 환경에서는 완료 즉시 공유(카톡) 창 자동 호출 시도
+      if (navigator.share) {
+        setTimeout(() => sendToKakao(), 350);
+      }
+    }
+
+    async function sendToKakao() {
+      // 1순위: 카카오 SDK 키가 설정된 경우 카카오톡 전용 피드/텍스트로 바로 전송
+      if (KAKAO_JS_KEY && window.Kakao && window.Kakao.isInitialized()) {
+        window.Kakao.Share.sendDefault({
+          objectType: 'text',
+          text: finalShareText,
+          link: {
+            mobileWebUrl: window.location.origin,
+            webUrl: window.location.origin,
+          },
+        });
+        return;
+      }
+
+      // 2순위: 스마트폰 기본 공유 시트(Web Share API) -> 카카오톡 아이콘 바로 선택 가능
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `[탕정팰리스상가] ${latestStoreObj.name} 등록 신청`,
+            text: finalShareText
+          });
+          return;
+        } catch (err) {
+          // 사용자가 공유 창을 닫은 경우 무시
+          if (err.name !== 'AbortError') console.error(err);
+          return;
+        }
+      }
+
+      // 3순위: PC 브라우저 등 공유 시트를 지원하지 않는 환경에서는 클립보드 자동 복사 안내
+      copySubmission();
+    }
+
+    function sendViaSms() {
+      const encoded = encodeURIComponent(finalShareText);
+      const separator = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+      window.location.href = `sms:${ADMIN_PHONE}${separator}body=${encoded}`;
     }
 
     function copySubmission() {
       navigator.clipboard.writeText(finalShareText).then(() => {
-        alert('신청 내용이 복사되었습니다!\n담당자 카카오톡이나 문자창에 붙여넣기(전송) 해주세요.');
+        alert('작성 내용이 클립보드에 복사되었습니다!\n카카오톡 채팅창에 길게 눌러 [붙여넣기] 후 전송해 주세요.');
       });
     }
 
