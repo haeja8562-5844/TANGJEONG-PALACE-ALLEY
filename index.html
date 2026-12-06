@@ -3,207 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>탕정팰리스골목형상가 | POP LOCAL GUIDE</title>
+  <title>탕정팰리스골목형상가 | 지중해마을 상가 가이드</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-color: #FFFDF5;
-      background-image: radial-gradient(#000000 1.2px, transparent 1.2px);
-      background-size: 20px 20px;
-      color: #000000;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 35%, #f8fafc 100%);
+      color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 네오 브루탈리즘 핵심 그림자 & 클릭 효과 */
-    .nb-box {
-      border: 2.5px solid #000000;
-      box-shadow: 4px 4px 0px #000000;
+    /* 산토리니 블루 그라데이션 & 회벽 카드 질감 */
+    .santorini-header {
+      background: linear-gradient(135deg, #004aad 0%, #0077b6 55%, #0096c7 100%);
     }
-    .nb-box-lg {
-      border: 3px solid #000000;
-      box-shadow: 6px 6px 0px #000000;
+    .mediterranean-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      box-shadow: 0 6px 20px -4px rgba(0, 87, 184, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .nb-btn {
-      border: 2px solid #000000;
-      box-shadow: 3px 3px 0px #000000;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
-    }
-    .nb-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 0px 0px 0px #000000;
-    }
-    .nb-card {
-      border: 2.5px solid #000000;
-      box-shadow: 4px 4px 0px #000000;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .nb-card:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #000000;
+    .mediterranean-card:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 10px 24px -4px rgba(0, 87, 184, 0.14);
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.92) translateY(8px); opacity: 0; }
+      0% { transform: scale(0.95) translateY(6px); opacity: 0; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
-    .animate-pop { animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
 </head>
 <body class="min-h-screen flex justify-center">
-  <div class="w-full max-w-[480px] bg-[#FFE812] min-h-screen border-x-[3px] border-black relative pb-28">
+  <div class="w-full max-w-[480px] bg-[#f4f9fd] min-h-screen shadow-2xl shadow-sky-900/10 relative pb-28">
     
-    <!-- 상단 다국어 안내 바 (강렬한 블랙 & 네온 옐로우 대비) -->
-    <header class="bg-black text-white px-4 pt-2.5 pb-3 sticky top-0 z-30 border-b-[3px] border-black">
-      <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center gap-1.5 text-[11px] text-[#FFE812] font-black tracking-wide">
-          <span>🌐</span>
-          <span>LANGUAGE GUIDE</span>
+    <!-- 상단 다국어 안내 바 (딥 에게해 블루) -->
+    <header class="bg-[#023e8a] text-white px-4 pt-2.5 pb-3 sticky top-0 z-30 shadow-md border-b border-sky-400/20">
+      <div class="flex items-center justify-between mb-1.5">
+        <div class="flex items-center gap-1.5 text-[11px] text-sky-200 font-semibold">
+          <span>🏛️</span>
+          <span>BLUE CRYSTAL VILLAGE GUIDE</span>
         </div>
-        <span class="bg-[#FF6B6B] text-black text-[10px] font-black px-2 py-0.5 rounded border border-white">충남 아산 탕정면로</span>
+        <span class="text-[11px] text-sky-100/90 font-medium">충남 아산 탕정 지중해마을 일대</span>
       </div>
       <div class="grid grid-cols-4 gap-1.5">
-        <button onclick="setLanguage('ko')" data-lang="ko" class="lang-btn bg-[#FFE812] text-black text-xs font-black py-1.5 px-2 rounded-lg border-2 border-white flex items-center justify-center gap-1 transition">
+        <button onclick="setLanguage('ko')" data-lang="ko" class="lang-btn bg-white text-[#023e8a] text-xs font-extrabold py-1.5 px-2 rounded-full flex items-center justify-center gap-1 shadow-xs transition">
           <span>🇰🇷</span><span>한국어</span>
         </button>
-        <button onclick="setLanguage('en')" data-lang="en" class="lang-btn bg-neutral-800 text-white hover:bg-neutral-700 text-xs font-bold py-1.5 px-2 rounded-lg border border-neutral-600 flex items-center justify-center gap-1 transition">
+        <button onclick="setLanguage('en')" data-lang="en" class="lang-btn bg-[#00509d] text-sky-100 hover:bg-[#0064c8] text-xs font-medium py-1.5 px-2 rounded-full flex items-center justify-center gap-1 transition">
           <span>🇺🇸</span><span>English</span>
         </button>
-        <button onclick="setLanguage('ja')" data-lang="ja" class="lang-btn bg-neutral-800 text-white hover:bg-neutral-700 text-xs font-bold py-1.5 px-2 rounded-lg border border-neutral-600 flex items-center justify-center gap-1 transition">
+        <button onclick="setLanguage('ja')" data-lang="ja" class="lang-btn bg-[#00509d] text-sky-100 hover:bg-[#0064c8] text-xs font-medium py-1.5 px-2 rounded-full flex items-center justify-center gap-1 transition">
           <span>🇯🇵</span><span>日本語</span>
         </button>
-        <button onclick="setLanguage('zh')" data-lang="zh" class="lang-btn bg-neutral-800 text-white hover:bg-neutral-700 text-xs font-bold py-1.5 px-2 rounded-lg border border-neutral-600 flex items-center justify-center gap-1 transition">
+        <button onclick="setLanguage('zh')" data-lang="zh" class="lang-btn bg-[#00509d] text-sky-100 hover:bg-[#0064c8] text-xs font-medium py-1.5 px-2 rounded-full flex items-center justify-center gap-1 transition">
           <span>🇨🇳</span><span>中文</span>
         </button>
       </div>
     </header>
 
-    <!-- 히어로 카드 영역 (비비드 팝 화이트 & 컬러 블록) -->
-    <section class="px-4 pt-4">
-      <div class="bg-white nb-box-lg rounded-2xl p-4 relative overflow-hidden">
-        <!-- 우측 상단 장식 스티커 -->
-        <div class="absolute -right-2 -top-2 bg-[#4ADE80] border-2 border-black px-3 py-1 rotate-6 text-[10px] font-black shadow-[2px_2px_0px_#000]">
-          HOT PLACE!
+    <!-- 산토리니 돔 모티브 히어로 영역 -->
+    <section class="santorini-header text-white px-4 pt-5 pb-8 relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+      <div class="absolute left-6 bottom-6 w-24 h-24 rounded-full bg-sky-300/15 blur-lg pointer-events-none"></div>
+
+      <div class="flex items-center gap-3.5 relative z-10">
+        <!-- 산토리니 파란 돔 & 하얀 아치 일러스트 아이콘 -->
+        <div class="w-16 h-16 rounded-2xl bg-white/95 text-[#0057b8] flex items-center justify-center shrink-0 shadow-lg border-2 border-sky-200">
+          <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 30C18 21.1634 24.268 14 32 14C39.732 14 46 21.1634 46 30H18Z" fill="#0066CC"/>
+            <circle cx="32" cy="11" r="2.2" fill="#0066CC"/>
+            <rect x="14" y="30" width="36" height="22" rx="2" fill="#F8FAFC" stroke="#0066CC" stroke-width="2.5"/>
+            <path d="M26 52V41C26 37.6863 28.6863 35 32 35C35.3137 35 38 37.6863 38 41V52" fill="#38BDF8" stroke="#0066CC" stroke-width="2.2"/>
+            <circle cx="20.5" cy="39" r="2" fill="#0066CC"/>
+            <circle cx="43.5" cy="39" r="2" fill="#0066CC"/>
+          </svg>
         </div>
 
-        <div class="flex items-center gap-3.5">
-          <div class="w-14 h-14 rounded-2xl bg-[#38BDF8] border-[2.5px] border-black shadow-[3px_3px_0px_#000] text-black flex items-center justify-center shrink-0 text-3xl">
-            🏘️
+        <div class="flex-1 min-w-0">
+          <div class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1">
+            <span>☀️</span><span>산토리니 · 프로방스 · 파르테논 거리</span>
           </div>
-
-          <div class="flex-1 min-w-0">
-            <div class="inline-block bg-black text-[#FFE812] text-[10px] font-black px-2 py-0.5 rounded mb-1">
-              TANGJEONG PALACE
-            </div>
-            <h1 id="heroTitle" class="text-[21px] font-black tracking-tight text-black leading-tight">탕정팰리스골목형상가</h1>
-            <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
-              <span class="inline-flex items-center gap-1 bg-[#FF90E8] text-black border-2 border-black text-[11px] font-black px-2 py-0.5 rounded-md shadow-[2px_2px_0px_#000]">
-                🛍️ <span id="heroBadge">총 <strong id="totalCountText">0</strong>개 상점 총집합!</span>
-              </span>
-            </div>
+          <h1 id="heroTitle" class="text-[21px] font-black tracking-tight text-white leading-tight drop-shadow-xs">탕정팰리스골목형상가</h1>
+          <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+            <span class="inline-flex items-center gap-1 bg-white text-[#0057b8] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
+              🛍️ <span id="heroBadge">총 <strong id="totalCountText">0</strong>개 입점 상가 한눈에 보기</span>
+            </span>
           </div>
         </div>
+      </div>
 
-        <!-- 상단 요약 통계 칩 -->
-        <div class="grid grid-cols-4 gap-2 mt-4" id="summaryChips"></div>
+      <!-- 하단 지중해 물결(Wave) SVG 경계선 -->
+      <svg class="absolute bottom-0 left-0 w-full h-5 text-[#f4f9fd]" viewBox="0 0 1440 48" fill="none" preserveAspectRatio="none">
+        <path d="M0 24C240 48 480 0 720 24C960 48 1200 0 1440 24V48H0V24Z" fill="currentColor"/>
+      </svg>
+    </section>
 
-        <!-- 오늘 뭐 먹지? 랜덤 추천 배너 -->
-        <button onclick="openRandomPicker()" class="w-full mt-3.5 bg-[#FF6B6B] hover:bg-[#ff5252] nb-btn rounded-xl p-3 flex items-center justify-between text-left">
+    <!-- 상단 요약 카드 & 랜덤 뽑기 (하얀 회벽 카드) -->
+    <section class="px-4 -mt-2 relative z-10">
+      <div class="bg-white rounded-3xl p-3.5 shadow-md shadow-sky-900/5 border border-sky-100">
+        <div class="grid grid-cols-4 gap-1.5" id="summaryChips"></div>
+
+        <!-- 테라코타 & 선셋 골드 포인트 랜덤 추천 배너 -->
+        <button onclick="openRandomPicker()" class="w-full mt-3 bg-gradient-to-r from-[#fff8f3] via-[#fff1e6] to-[#fef3c7] hover:brightness-98 border border-[#fed7aa] rounded-2xl p-2.5 flex items-center justify-between text-left transition active:scale-[0.99]">
           <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-xl bg-white border-2 border-black flex items-center justify-center text-2xl shrink-0">
-              🎲
-            </div>
+            <div class="w-10 h-10 rounded-2xl bg-white border border-[#fdba74] flex items-center justify-center text-xl shadow-xs shrink-0">🧭</div>
             <div>
-              <div class="text-[11px] font-black text-black/80" id="randomSub">메뉴·매장 고민될 때!</div>
-              <div id="randomTitle" class="text-[14px] font-black text-black">오늘 어디 가지? 랜덤 매장 뽑기</div>
+              <div class="text-[11px] font-bold text-[#c2410c]" id="randomSub">지중해마을 골목 산책 중 고민될 때!</div>
+              <div id="randomTitle" class="text-[13px] font-extrabold text-slate-900">오늘 어디 가지? 랜덤 매장 뽑기</div>
             </div>
           </div>
-          <span class="px-2.5 py-1.5 rounded-lg bg-black text-[#FFE812] text-xs font-black shrink-0">GO! ›</span>
+          <span class="px-3 py-1.5 rounded-full bg-[#e07a5f] text-white text-[11px] font-extrabold shadow-xs shrink-0">뽑기 ›</span>
         </button>
       </div>
     </section>
 
-    <!-- 검색 및 시각적 카테고리 타일 그리드 -->
+    <!-- 검색 및 업종 필터 -->
     <section class="px-4 pt-4">
-      <!-- 검색창 -->
       <div class="relative">
-        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-black text-base font-black">🔍</span>
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0077b6] text-base">🔍</span>
         <input
           type="text"
           id="searchInput"
           oninput="handleSearch()"
-          placeholder="무엇을 찾으세요? (삼겹살, 치킨, 떡, 커피, 약국...)"
-          class="w-full bg-white nb-box focus:bg-[#FFFBEB] rounded-xl pl-10 pr-10 py-3 text-[13px] font-bold text-black placeholder:text-neutral-500 outline-none transition"
+          placeholder="무엇을 찾으세요? (예: 브런치, 파스타, 삼겹살, 커피, 약국)"
+          class="w-full bg-white border-2 border-sky-200/80 focus:border-[#0077b6] rounded-full pl-10 pr-9 py-2.5 text-[13px] font-medium text-slate-900 placeholder:text-slate-400 outline-none shadow-xs transition"
         />
-        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-black text-[#FFE812] text-xs font-black items-center justify-center">✕</button>
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sky-100 text-[#0077b6] text-xs items-center justify-center font-bold">✕</button>
       </div>
 
-      <!-- 4열 업종별 아이콘 그리드 -->
-      <div class="grid grid-cols-4 gap-2 mt-3.5" id="categoryGrid"></div>
-
-      <!-- 편의시설/구역 필터 -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3.5 pb-1" id="facilityFilters"></div>
+      <div class="grid grid-cols-4 gap-1.5 mt-3.5" id="categoryGrid"></div>
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 pb-1" id="facilityFilters"></div>
     </section>
 
-    <!-- 결과 리스트 헤더 & 정렬 -->
-    <div class="px-4 pt-3 pb-2.5 flex items-center justify-between gap-2">
+    <!-- 결과 리스트 헤더 -->
+    <div class="px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <h2 class="text-[15px] font-black text-black bg-white border-2 border-black px-2.5 py-1 rounded-lg shadow-[2px_2px_0px_#000]">
-          <span id="listHeadingLabel">전체 매장</span> <span class="text-[#2563eb] underline decoration-2" id="filteredCount">0</span><span id="unitText">곳</span>
+        <h2 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#0077b6]"></span>
+          <span id="listHeadingLabel">전체 매장</span> <span class="text-[#0066cc]" id="filteredCount">0</span><span id="unitText">곳</span>
         </h2>
-        <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-[11px] font-black text-white bg-black px-2.5 py-1.5 rounded-lg border-2 border-black shadow-[2px_2px_0px_#FF6B6B] active:translate-y-0.5">
+        <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-[11px] font-bold text-[#c2410c] bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
           초기화 ✕
         </button>
       </div>
 
-      <select id="sortSelect" onchange="renderStores()" class="bg-white border-2 border-black rounded-lg px-2.5 py-1.5 text-[11px] font-black text-black shadow-[2px_2px_0px_#000] outline-none cursor-pointer">
+      <select id="sortSelect" onchange="renderStores()" class="bg-white border border-sky-200 rounded-full px-3 py-1 text-[11px] font-bold text-[#023e8a] outline-none cursor-pointer shadow-2xs">
         <option value="default">기본 순번순</option>
         <option value="name">가나다순</option>
         <option value="group">단체석 우선</option>
       </select>
     </div>
 
-    <!-- 고시인성 매장 카드 리스트 -->
+    <!-- 매장 카드 리스트 -->
     <main id="storeList" class="px-4 space-y-3">
-      <div class="bg-white nb-box rounded-2xl p-8 text-center font-black text-black text-sm">
-        상가 정보를 불러오는 중입니다... 🚀
+      <div class="bg-white rounded-3xl p-8 text-center border border-sky-100 text-sky-700/60 text-sm font-medium">
+        지중해마을 상가 정보를 불러오는 중입니다... 🌊
       </div>
     </main>
 
-    <!-- 하단 퀵 안내 바 + 맨 위로 버튼 -->
+    <!-- 하단 퀵 안내 바 (산토리니 블루 & 골드) -->
     <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-4 flex items-center justify-between pointer-events-none z-20">
-      <div class="flex gap-1.5 pointer-events-auto rounded-2xl bg-black p-1.5 border-2 border-white shadow-[4px_4px_0px_#000]">
-        <button onclick="openInfoModal('notice')" class="bg-[#38BDF8] text-black text-[11px] font-black px-3 py-1.5 rounded-xl border border-black hover:brightness-105 transition">📢 상가안내</button>
-        <button onclick="openInfoModal('map')" class="bg-[#4ADE80] text-black text-[11px] font-black px-3 py-1.5 rounded-xl border border-black hover:brightness-105 transition">🗺️ 오시는길</button>
-        <button onclick="openInfoModal('benefit')" class="bg-[#FFE812] text-black text-[11px] font-black px-3 py-1.5 rounded-xl border border-black hover:brightness-105 transition">🎁 온누리혜택</button>
+      <div class="flex gap-1.5 pointer-events-auto shadow-lg shadow-sky-950/20 rounded-full bg-[#023e8a]/95 backdrop-blur-xs p-1.5 border border-sky-400/30">
+        <button onclick="openInfoModal('notice')" class="text-white text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-white/15 transition">🏛️ 상가안내</button>
+        <button onclick="openInfoModal('map')" class="text-white text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-white/15 transition">🗺️ 오시는길</button>
+        <button onclick="openInfoModal('benefit')" class="text-[#fde047] text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-white/15 transition">🎁 온누리혜택</button>
       </div>
-      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="맨 위로" class="pointer-events-auto w-11 h-11 rounded-xl bg-white nb-btn flex items-center justify-center text-black text-lg font-black">
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="맨 위로" class="pointer-events-auto w-10 h-10 rounded-full bg-white border border-sky-200 shadow-lg flex items-center justify-center text-[#0057b8] font-black hover:bg-sky-50 active:scale-95 transition">
         ↑
       </button>
     </div>
   </div>
 
   <!-- 매장 상세 & 사장님 수정 모달 -->
-  <div id="detailModal" class="fixed inset-0 bg-black/70 hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'detailModal')">
-    <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl border-t-[3px] sm:border-[3px] border-black shadow-[0_-6px_0px_#FFE812] sm:shadow-[8px_8px_0px_#FFE812] p-5 animate-pop max-h-[90vh] overflow-y-auto">
-      <div class="w-12 h-1.5 bg-black rounded-full mx-auto mb-4 sm:hidden"></div>
+  <div id="detailModal" class="fixed inset-0 bg-[#023e8a]/50 backdrop-blur-[3px] hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-pop max-h-[90vh] overflow-y-auto border-t-4 border-[#0077b6]">
+      <div class="w-10 h-1 bg-sky-200 rounded-full mx-auto mb-4 sm:hidden"></div>
       <div id="detailModalContent"></div>
     </div>
   </div>
 
   <!-- 랜덤 뽑기 & 안내 모달 -->
-  <div id="infoModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4" onclick="closeModalOnBackdrop(event, 'infoModal')">
-    <div class="bg-white w-full max-w-[420px] rounded-3xl border-[3px] border-black shadow-[8px_8px_0px_#4ADE80] p-5 animate-pop">
+  <div id="infoModal" class="fixed inset-0 bg-[#023e8a]/50 backdrop-blur-[3px] hidden items-center justify-center z-50 p-4" onclick="closeModalOnBackdrop(event, 'infoModal')">
+    <div class="bg-white w-full max-w-[420px] rounded-3xl p-5 shadow-2xl animate-pop border-t-4 border-[#0096c7]">
       <div id="infoModalContent"></div>
     </div>
   </div>
 
   <script>
-    // ★ 배포한 구글 Apps Script 웹 앱 URL을 아래에 붙여넣으세요 ★
-    const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbzxan9sxQf_qOnHbh60MoRr50PtQHbWC64JFBlvU6THpHdeb6aHxjhzwAs9vy1v_ORHbg/exec"; 
+    // ★ 여기에 배포한 구글 Apps Script 웹 앱 URL을 넣어주세요 ★
+    const GOOGLE_API_URL = ""; 
 
     let STORES_DATA = [];
     let currentLang = 'ko';
@@ -211,19 +204,19 @@
     let activeFacilities = new Set();
 
     const I18N = {
-      ko: { title: '탕정팰리스골목형상가', randomSub: '메뉴·매장 고민될 때!', randomTitle: '오늘 어디 가지? 랜덤 매장 뽑기', searchPlaceholder: '무엇을 찾으세요? (삼겹살, 치킨, 떡, 커피, 약국...)', unit: '곳', call: '전화걸기', copyAddr: '주소복사', naverMap: '네이버지도', hours: '영업시간', parking: '주차여부', group: '단체석', res: '예약여부', addr: '상세주소', phone: '전화번호' },
-      en: { title: 'Tangjeong Palace Alley Market', randomSub: 'Not sure where to go?', randomTitle: 'Random Store Picker', searchPlaceholder: 'Search items or stores (BBQ, Chicken, Coffee...)', unit: ' stores', call: 'Call', copyAddr: 'Copy Addr', naverMap: 'Naver Map', hours: 'Hours', parking: 'Parking', group: 'Group Seats', res: 'Reservation', addr: 'Address', phone: 'Phone' },
-      ja: { title: '湯井パレス路地型商店街', randomSub: 'お店選びに迷ったら！', randomTitle: '今日どこ行く？ランダム店舗選び', searchPlaceholder: '何をお探しですか？（焼肉、チキン、カフェ...）', unit: '店舗', call: '電話する', copyAddr: '住所コピー', naverMap: 'Naver地図', hours: '営業時間', parking: '駐車場', group: '団体席', res: '予約可否', addr: '住所', phone: '電話番号' },
-      zh: { title: '汤井宫殿胡同型商店街', randomSub: '不知道去哪家店？', randomTitle: '今天去哪儿？随机抽取店铺', searchPlaceholder: '想找什么？（烤肉、炸鸡、咖啡、药店...）', unit: '家', call: '拨打电话', copyAddr: '复制地址', naverMap: 'Naver地图', hours: '营业时间', parking: '停车信息', group: '团体包间', res: '预约服务', addr: '详细地址', phone: '联系电话' }
+      ko: { title: '탕정팰리스골목형상가', randomSub: '지중해마을 골목 산책 중 고민될 때!', randomTitle: '오늘 어디 가지? 랜덤 매장 뽑기', searchPlaceholder: '무엇을 찾으세요? (예: 브런치, 파스타, 삼겹살, 커피, 약국)', unit: '곳', call: '전화걸기', copyAddr: '주소복사', naverMap: '네이버지도', hours: '영업시간', parking: '주차여부', group: '단체석', res: '예약여부', addr: '상세주소', phone: '전화번호' },
+      en: { title: 'Tangjeong Blue Crystal Village', randomSub: 'Strolling through the village?', randomTitle: 'Random Store Picker', searchPlaceholder: 'Search items or stores (e.g. Brunch, Pasta, BBQ, Coffee)', unit: ' stores', call: 'Call', copyAddr: 'Copy Addr', naverMap: 'Naver Map', hours: 'Hours', parking: 'Parking', group: 'Group Seats', res: 'Reservation', addr: 'Address', phone: 'Phone' },
+      ja: { title: '湯井地中海村・商店街ガイド', randomSub: '地中海村の散策中に迷ったら！', randomTitle: '今日どこ行く？ランダム店舗選び', searchPlaceholder: '何をお探しですか？（例：ブランチ、パスタ、焼肉、カフェ）', unit: '店舗', call: '電話する', copyAddr: '住所コピー', naverMap: 'Naver地図', hours: '営業時間', parking: '駐車場', group: '団体席', res: '予約可否', addr: '住所', phone: '電話番号' },
+      zh: { title: '汤井地中海村·商业街指南', randomSub: '漫步地中海村不知道去哪家？', randomTitle: '今天去哪儿？随机抽取店铺', searchPlaceholder: '想找什么？（例如：早午餐、意面、烤肉、咖啡、药店）', unit: '家', call: '拨打电话', copyAddr: '复制地址', naverMap: 'Naver地图', hours: '营业时间', parking: '停车信息', group: '团体包间', res: '预约服务', addr: '详细地址', phone: '联系电话' }
     };
 
     const CATEGORY_META = [
-      { key: 'all', label: '전체보기', icon: '🏪' },
+      { key: 'all', label: '전체보기', icon: '🏛️' },
       { key: 'food', label: '음식점', icon: '🍽️' },
       { key: 'pub', label: '치킨·주점', icon: '🍗' },
       { key: 'cafe', label: '카페·디저트', icon: '☕' },
-      { key: 'mart', label: '마트·떡·빵', icon: '🛒' },
-      { key: 'life', label: '뷰티·약국·생활', icon: '💇' },
+      { key: 'mart', label: '마트·떡·빵', icon: '🥐' },
+      { key: 'life', label: '뷰티·약국·생활', icon: '🌿' },
       { key: 'edu', label: '학원·교육', icon: '📚' }
     ];
 
@@ -234,14 +227,14 @@
       { key: 'trapalace', label: '트라팰리스상가', icon: '🏢', check: s => s.isTrapalace }
     ];
 
-    // 네오 브루탈리즘 비비드 업종 컬러 팔레트
+    // 지중해 마을 건축물(테라코타, 선셋, 올리브, 에게해 블루, 라벤더) 컬러 팔레트
     const CAT_STYLES = {
-      food: { bar: 'bg-[#FF6B6B]', iconBg: 'bg-[#FF6B6B]', tagBg: 'bg-[#FFE812] text-black border-black', catText: 'text-black' },
-      pub: { bar: 'bg-[#FB923C]', iconBg: 'bg-[#FB923C]', tagBg: 'bg-[#FEF08A] text-black border-black', catText: 'text-black' },
-      cafe: { bar: 'bg-[#4ADE80]', iconBg: 'bg-[#4ADE80]', tagBg: 'bg-[#DCFCE7] text-black border-black', catText: 'text-black' },
-      mart: { bar: 'bg-[#38BDF8]', iconBg: 'bg-[#38BDF8]', tagBg: 'bg-[#E0F2FE] text-black border-black', catText: 'text-black' },
-      life: { bar: 'bg-[#FF90E8]', iconBg: 'bg-[#FF90E8]', tagBg: 'bg-[#FCE7F3] text-black border-black', catText: 'text-black' },
-      edu: { bar: 'bg-[#C084FC]', iconBg: 'bg-[#C084FC]', tagBg: 'bg-[#F3E8FF] text-black border-black', catText: 'text-black' }
+      food: { bar: 'bg-[#e07a5f]', iconBg: 'bg-[#fff5f2] border-[#f4a28c]', tagBg: 'bg-[#fff5f2] text-[#c2410c] border-[#fed7aa]', catText: 'text-[#c2410c]' },
+      pub: { bar: 'bg-[#f59e0b]', iconBg: 'bg-[#fffbeb] border-[#fde68a]', tagBg: 'bg-[#fffbeb] text-[#b45309] border-[#fde68a]', catText: 'text-[#b45309]' },
+      cafe: { bar: 'bg-[#0096c7]', iconBg: 'bg-[#f0f9ff] border-[#bae6fd]', tagBg: 'bg-[#f0f9ff] text-[#0369a1] border-[#bae6fd]', catText: 'text-[#0369a1]' },
+      mart: { bar: 'bg-[#2a9d8f]', iconBg: 'bg-[#f0fdfa] border-[#99f6e4]', tagBg: 'bg-[#f0fdfa] text-[#0f766e] border-[#99f6e4]', catText: 'text-[#0f766e]' },
+      life: { bar: 'bg-[#8b5cf6]', iconBg: 'bg-[#f5f3ff] border-[#ddd6fe]', tagBg: 'bg-[#f5f3ff] text-[#6d28d9] border-[#ddd6fe]', catText: 'text-[#6d28d9]' },
+      edu: { bar: 'bg-[#3b82f6]', iconBg: 'bg-[#eff6ff] border-[#bfdbfe]', tagBg: 'bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]', catText: 'text-[#1d4ed8]' }
     };
 
     async function loadStoresData() {
@@ -254,10 +247,10 @@
       } catch (err) {
         console.error(err);
         document.getElementById('storeList').innerHTML = `
-          <div class="bg-white nb-box rounded-2xl p-8 text-center">
-            <div class="text-4xl mb-2">⚠️</div>
-            <div class="text-sm font-black text-black">상가 데이터를 불러오지 못했습니다.</div>
-            <div class="text-xs font-bold text-neutral-600 mt-1">구글 시트 연동 URL 또는 stores.json 파일을 확인해 주세요.</div>
+          <div class="bg-white rounded-3xl p-8 text-center border border-red-100">
+            <div class="text-3xl mb-2">⚠️</div>
+            <div class="text-sm font-bold text-slate-800">상가 데이터를 불러오지 못했습니다.</div>
+            <div class="text-xs text-slate-500 mt-1">구글 시트 연동 URL 또는 stores.json 파일을 확인해 주세요.</div>
           </div>
         `;
       }
@@ -276,8 +269,8 @@
       const t = I18N[lang];
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.className = btn.dataset.lang === lang
-          ? 'lang-btn bg-[#FFE812] text-black text-xs font-black py-1.5 px-2 rounded-lg border-2 border-white flex items-center justify-center gap-1 transition'
-          : 'lang-btn bg-neutral-800 text-white hover:bg-neutral-700 text-xs font-bold py-1.5 px-2 rounded-lg border border-neutral-600 flex items-center justify-center gap-1 transition';
+          ? 'lang-btn bg-white text-[#023e8a] text-xs font-extrabold py-1.5 px-2 rounded-full flex items-center justify-center gap-1 shadow-xs transition'
+          : 'lang-btn bg-[#00509d] text-sky-100 hover:bg-[#0064c8] text-xs font-medium py-1.5 px-2 rounded-full flex items-center justify-center gap-1 transition';
       });
       document.getElementById('heroTitle').textContent = t.title;
       document.getElementById('randomSub').textContent = t.randomSub;
@@ -294,16 +287,16 @@
       const groupCount = STORES_DATA.filter(s => s.hasGroup).length;
 
       const items = [
-        { label: '전체 상가', val: `${total}곳`, bg: 'bg-[#FFFBEB]', action: () => resetAllFilters() },
-        { label: '식사·주점', val: `${foodPubCount}곳`, bg: 'bg-[#FFEDD5]', action: () => selectCategory('food') },
-        { label: '카페·마트', val: `${cafeMartCount}곳`, bg: 'bg-[#DCFCE7]', action: () => selectCategory('cafe') },
-        { label: '단체석완비', val: `${groupCount}곳`, bg: 'bg-[#E0F2FE]', action: () => { activeFacilities.clear(); activeFacilities.add('group'); renderFacilityFilters(); renderStores(); } }
+        { label: '전체 상가', val: `${total}곳`, action: () => resetAllFilters() },
+        { label: '식사·주점', val: `${foodPubCount}곳`, action: () => selectCategory('food') },
+        { label: '카페·디저트', val: `${cafeMartCount}곳`, action: () => selectCategory('cafe') },
+        { label: '단체석완비', val: `${groupCount}곳`, action: () => { activeFacilities.clear(); activeFacilities.add('group'); renderFacilityFilters(); renderStores(); } }
       ];
 
       document.getElementById('summaryChips').innerHTML = items.map((item, idx) => `
-        <button onclick="summaryClick(${idx})" class="${item.bg} nb-btn rounded-xl py-2 px-1 text-center">
-          <div class="text-[10px] font-extrabold text-black/70">${item.label}</div>
-          <div class="text-xs font-black text-black mt-0.5">${item.val}</div>
+        <button onclick="summaryClick(${idx})" class="bg-[#f0f9ff] hover:bg-sky-100/80 border border-sky-200/70 rounded-2xl py-2 px-1.5 text-center transition">
+          <div class="text-[10px] font-semibold text-sky-800/70">${item.label}</div>
+          <div class="text-xs font-black text-[#023e8a] mt-0.5">${item.val}</div>
         </button>
       `).join('');
 
@@ -316,12 +309,14 @@
         const count = cat.key === 'all' ? STORES_DATA.length : STORES_DATA.filter(s => s.catKey === cat.key).length;
         const isActive = selectedCategory === cat.key;
         return `
-          <button onclick="selectCategory('${cat.key}')" class="py-2 px-1 rounded-xl nb-btn text-center flex flex-col items-center justify-center ${
-            isActive ? 'bg-black text-[#FFE812]' : 'bg-white text-black hover:bg-[#FFFBEB]'
+          <button onclick="selectCategory('${cat.key}')" class="py-2.5 px-1 rounded-2xl border text-center transition flex flex-col items-center justify-center ${
+            isActive
+              ? 'bg-gradient-to-b from-[#0066cc] to-[#004aad] text-white border-[#004aad] shadow-md shadow-sky-900/15'
+              : 'bg-white text-slate-700 border-sky-100 hover:border-sky-300 shadow-2xs'
           }">
-            <span class="text-lg leading-none">${cat.icon}</span>
-            <span class="text-[11px] font-black mt-1 tracking-tight truncate w-full">${cat.label}</span>
-            <span class="text-[10px] font-extrabold px-1.5 rounded mt-0.5 ${isActive ? 'bg-[#FFE812] text-black' : 'bg-neutral-100 text-neutral-700'}">${count}</span>
+            <span class="text-base leading-none">${cat.icon}</span>
+            <span class="text-[11px] font-bold mt-1 tracking-tight truncate w-full">${cat.label}</span>
+            <span class="text-[10px] font-semibold ${isActive ? 'text-sky-200' : 'text-slate-400'}">${count}</span>
           </button>
         `;
       }).join('');
@@ -333,12 +328,14 @@
         const count = STORES_DATA.filter(f.check).length;
         const isActive = activeFacilities.has(f.key);
         return `
-          <button onclick="toggleFacility('${f.key}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1 nb-btn ${
-            isActive ? 'bg-[#38BDF8] text-black' : 'bg-white text-black hover:bg-[#FFFBEB]'
+          <button onclick="toggleFacility('${f.key}')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 transition border ${
+            isActive
+              ? 'bg-[#0077b6] text-white border-[#0077b6] shadow-xs'
+              : 'bg-white text-slate-600 border-sky-200/80 hover:bg-sky-50'
           }">
             <span>${f.icon}</span>
             <span>${f.label}</span>
-            <span class="bg-black text-white text-[10px] px-1.5 py-0.2 rounded-md">${count}</span>
+            <span class="${isActive ? 'text-sky-200' : 'text-slate-400'}">${count}</span>
           </button>
         `;
       }).join('');
@@ -404,10 +401,10 @@
       const listEl = document.getElementById('storeList');
       if (filtered.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-white nb-box rounded-2xl p-8 text-center">
-            <div class="text-4xl mb-2">🔎</div>
-            <div class="text-sm font-black text-black">조건에 맞는 상가가 없습니다!</div>
-            <button onclick="resetAllFilters()" class="mt-4 bg-[#FFE812] text-black text-xs font-black px-4 py-2.5 rounded-xl nb-btn">전체 상가 보기</button>
+          <div class="bg-white rounded-3xl p-8 text-center border border-sky-100">
+            <div class="text-3xl mb-2">🔎</div>
+            <div class="text-sm font-bold text-slate-800">조건에 맞는 상가가 없습니다</div>
+            <button onclick="resetAllFilters()" class="mt-4 bg-[#0077b6] text-white text-xs font-bold px-5 py-2.5 rounded-full">전체 상가 보기</button>
           </div>
         `;
         return;
@@ -415,55 +412,43 @@
 
       listEl.innerHTML = filtered.map(store => {
         const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
-        const storeIcon = store.icon || '🏪';
+        const catObjForIcon = CATEGORY_META.find(c => c.key === store.catKey);
+        const storeIcon = store.icon || (catObjForIcon ? catObjForIcon.icon : '🏛️');
         const subTag = store.subTag || store.catLabel;
 
         return `
-        <article onclick="openStoreDetail(${store.id})" class="bg-white hover:bg-[#FFFDF2] nb-card rounded-2xl cursor-pointer overflow-hidden flex">
-          <!-- 좌측 비비드 컬러 바 -->
-          <div class="w-2.5 shrink-0 ${style.bar} border-r-2 border-black"></div>
-
+        <article onclick="openStoreDetail(${store.id})" class="mediterranean-card active:scale-[0.99] rounded-3xl cursor-pointer overflow-hidden flex">
+          <div class="w-1.5 shrink-0 ${style.bar}"></div>
           <div class="p-3.5 flex-1 min-w-0">
             <div class="flex items-start gap-3">
-              <!-- 팝 아이콘 썸네일 박스 -->
-              <div class="w-[54px] h-[54px] rounded-2xl border-2 border-black shadow-[2px_2px_0px_#000] ${style.iconBg} flex flex-col items-center justify-center shrink-0">
+              <!-- 산토리니 아치형 아이콘 프레임 -->
+              <div class="w-[54px] h-[54px] rounded-t-full rounded-b-2xl border ${style.iconBg} flex flex-col items-center justify-center shrink-0 pt-1">
                 <span class="text-2xl leading-none">${storeIcon}</span>
-                <span class="text-[9px] font-black bg-white text-black px-1 rounded border border-black mt-1 tracking-tighter">${store.catLabel.split('·')[0]}</span>
+                <span class="text-[9px] font-extrabold ${style.catText} mt-1 tracking-tighter">${store.catLabel.split('·')[0]}</span>
               </div>
-
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-1">
-                  <h3 class="text-[16px] font-black text-black truncate">${store.name}</h3>
-                  ${store.phone ? `<a href="tel:${store.phone}" onclick="event.stopPropagation()" class="shrink-0 w-8 h-8 rounded-xl bg-[#4ADE80] border-2 border-black shadow-[2px_2px_0px_#000] text-black flex items-center justify-center text-xs active:translate-y-0.5">📞</a>` : ''}
+                  <h3 class="text-[16px] font-black text-slate-900 truncate">${store.name}</h3>
+                  ${store.phone ? `<a href="tel:${store.phone}" onclick="event.stopPropagation()" class="shrink-0 w-7 h-7 rounded-full bg-sky-50 hover:bg-[#0077b6] text-[#0077b6] hover:text-white flex items-center justify-center text-xs transition border border-sky-200/70">📞</a>` : ''}
                 </div>
-
-                <!-- 한눈에 보는 취급 품목/특징 태그 -->
-                <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
-                  <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-md border-[1.5px] ${style.tagBg}">
-                    ${subTag}
-                  </span>
-                  ${store.isTrapalace ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black text-white">트라팰리스</span>' : ''}
+                <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${subTag}</span>
+                  ${store.isTrapalace ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-[#023e8a] border border-sky-200/60">트라팰리스</span>' : ''}
                 </div>
-
-                <!-- 위치 & 영업시간 -->
-                <div class="mt-2 flex items-center gap-1.5 text-[11px] font-bold text-neutral-700">
+                <div class="mt-2 flex items-center gap-2 text-[11px] text-slate-500">
                   <span class="truncate">📍 ${store.addr.replace('아산시 ', '')}</span>
-                  <span class="text-black font-black">/</span>
-                  <span class="shrink-0 font-black text-black bg-neutral-100 px-1.5 py-0.5 rounded border border-black/20">⏰ ${store.hours}</span>
+                  <span class="text-sky-200">|</span>
+                  <span class="shrink-0 font-semibold text-slate-700">⏰ ${store.hours}</span>
                 </div>
               </div>
             </div>
-
-            <!-- 하단 편의시설 요약 뱃지 -->
-            <div class="mt-2.5 pt-2 border-t-2 border-dashed border-black/20 flex items-center justify-between gap-1.5">
+            <div class="mt-2.5 pt-2 border-t border-sky-50 flex items-center justify-between gap-1.5">
               <div class="flex items-center gap-1 flex-wrap">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded border border-black ${store.hasParking ? 'bg-[#38BDF8] text-black' : 'bg-neutral-200 text-neutral-500'}">
-                  🅿️ ${store.parking}
-                </span>
-                ${store.hasGroup ? `<span class="text-[10px] font-black px-2 py-0.5 rounded border border-black bg-[#4ADE80] text-black">👥 단체 ${store.group}</span>` : ''}
-                ${store.hasRes ? `<span class="text-[10px] font-black px-2 py-0.5 rounded border border-black bg-[#FF90E8] text-black">📅 예약 ${store.res}</span>` : ''}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${store.hasParking ? 'bg-sky-50 text-[#0066cc]' : 'bg-slate-100 text-slate-400'}">🅿️ ${store.parking}</span>
+                ${store.hasGroup ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">👥 단체 ${store.group}</span>` : ''}
+                ${store.hasRes ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">📅 예약 ${store.res}</span>` : ''}
               </div>
-              <span class="text-[10px] font-black bg-black text-[#FFE812] px-2 py-0.5 rounded shrink-0">상세 ›</span>
+              <span class="text-[10px] font-bold text-[#0077b6] shrink-0">상세보기 ›</span>
             </div>
           </div>
         </article>
@@ -475,41 +460,42 @@
       if (!store) return;
       const t = I18N[currentLang];
       const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
+      const catObjForIcon = CATEGORY_META.find(c => c.key === store.catKey);
+      const storeIcon = store.icon || (catObjForIcon ? catObjForIcon.icon : '🏛️');
       const mapQuery = encodeURIComponent('충남 아산시 ' + store.addr + ' ' + store.name);
 
       document.getElementById('detailModalContent').innerHTML = `
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-14 h-14 rounded-2xl border-2 border-black shadow-[3px_3px_0px_#000] ${style.iconBg} flex items-center justify-center text-3xl shrink-0">
-              ${store.icon || '🏪'}
+            <div class="w-14 h-14 rounded-t-full rounded-b-2xl border ${style.iconBg} flex items-center justify-center text-3xl shrink-0 pt-1">
+              ${storeIcon}
             </div>
             <div>
-              <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-md border-[1.5px] ${style.tagBg}">${store.subTag || store.catLabel}</span>
-              <h2 class="text-xl font-black text-black mt-1">${store.name}</h2>
+              <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${store.subTag || store.catLabel}</span>
+              <h2 class="text-xl font-black text-slate-900 mt-1">${store.name}</h2>
             </div>
           </div>
-          <button onclick="closeModal('detailModal')" class="w-9 h-9 rounded-xl bg-[#FF6B6B] border-2 border-black shadow-[2px_2px_0px_#000] text-black font-black flex items-center justify-center shrink-0">✕</button>
+          <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-full bg-sky-50 text-[#023e8a] font-bold flex items-center justify-center shrink-0">✕</button>
         </div>
 
-        <div class="mt-4 bg-[#FFFDF5] rounded-2xl p-4 space-y-2.5 text-xs border-2 border-black shadow-[3px_3px_0px_#000]">
-          <div class="flex justify-between gap-3 border-b border-black/10 pb-1.5"><span class="text-neutral-600 font-extrabold shrink-0">📍 ${t.addr}</span><span class="text-black font-black text-right">${store.addr}</span></div>
-          <div class="flex justify-between gap-3 border-b border-black/10 pb-1.5"><span class="text-neutral-600 font-extrabold shrink-0">⏰ ${t.hours}</span><span class="text-black font-black text-right">${store.hours}</span></div>
-          <div class="flex justify-between gap-3 border-b border-black/10 pb-1.5"><span class="text-neutral-600 font-extrabold shrink-0">🅿️ ${t.parking}</span><span class="text-black font-black text-right">${store.parking}</span></div>
-          <div class="flex justify-between gap-3 border-b border-black/10 pb-1.5"><span class="text-neutral-600 font-extrabold shrink-0">👥 ${t.group}</span><span class="text-black font-black text-right">${store.group}</span></div>
-          <div class="flex justify-between gap-3 border-b border-black/10 pb-1.5"><span class="text-neutral-600 font-extrabold shrink-0">📅 ${t.res}</span><span class="text-black font-black text-right">${store.res}</span></div>
-          <div class="flex justify-between gap-3"><span class="text-neutral-600 font-extrabold shrink-0">📞 ${t.phone}</span><span class="text-[#2563eb] font-black text-right">${store.phone || '-'}</span></div>
+        <div class="mt-4 bg-[#f4f9fd] rounded-2xl p-4 space-y-3 text-xs border border-sky-100">
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">📍 ${t.addr}</span><span class="text-slate-900 font-bold text-right">${store.addr}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">⏰ ${t.hours}</span><span class="text-slate-900 font-bold text-right">${store.hours}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">🅿️ ${t.parking}</span><span class="text-slate-900 font-bold text-right">${store.parking}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">👥 ${t.group}</span><span class="text-slate-900 font-bold text-right">${store.group}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">📅 ${t.res}</span><span class="text-slate-900 font-bold text-right">${store.res}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">📞 ${t.phone}</span><span class="text-[#0066cc] font-extrabold text-right">${store.phone || '-'}</span></div>
         </div>
 
         <div class="grid grid-cols-3 gap-2 mt-4">
-          <a href="tel:${store.phone}" class="bg-[#38BDF8] text-black text-xs font-black py-3 rounded-xl nb-btn flex items-center justify-center gap-1"><span>📞</span><span>${t.call}</span></a>
-          <button onclick="copyAddress('${store.addr.replace(/'/g, "\\'")}')" class="bg-[#FFE812] text-black text-xs font-black py-3 rounded-xl nb-btn flex items-center justify-center gap-1"><span>📋</span><span>${t.copyAddr}</span></button>
-          <a href="https://map.naver.com/v5/search/${mapQuery}" target="_blank" rel="noopener noreferrer" class="bg-[#4ADE80] text-black text-xs font-black py-3 rounded-xl nb-btn flex items-center justify-center gap-1"><span>🗺️</span><span>${t.naverMap}</span></a>
+          <a href="tel:${store.phone}" class="bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold py-3 rounded-full flex items-center justify-center gap-1 transition shadow-xs"><span>📞</span><span>${t.call}</span></a>
+          <button onclick="copyAddress('${store.addr.replace(/'/g, "\\'")}')" class="bg-sky-50 hover:bg-sky-100 text-[#023e8a] text-xs font-bold py-3 rounded-full flex items-center justify-center gap-1 transition border border-sky-200/80"><span>📋</span><span>${t.copyAddr}</span></button>
+          <a href="https://map.naver.com/v5/search/${mapQuery}" target="_blank" rel="noopener noreferrer" class="bg-[#2a9d8f] hover:opacity-95 text-white text-xs font-bold py-3 rounded-full flex items-center justify-center gap-1 transition shadow-xs"><span>🗺️</span><span>${t.naverMap}</span></a>
         </div>
 
-        <!-- 사장님 전용 정보 수정 버튼 -->
-        <div class="mt-4 pt-3 border-t-2 border-dashed border-black/20 flex justify-between items-center">
-          <span class="text-[11px] font-bold text-neutral-600">정보가 변경되었나요?</span>
-          <button onclick="openEditMode(${store.id})" class="text-xs font-black text-white bg-black hover:bg-neutral-800 px-3 py-1.5 rounded-xl border-2 border-black shadow-[2px_2px_0px_#FF90E8] transition">
+        <div class="mt-4 pt-3 border-t border-sky-100 flex justify-between items-center">
+          <span class="text-[11px] text-slate-400">정보가 변경되었나요?</span>
+          <button onclick="openEditMode(${store.id})" class="text-xs font-bold text-[#023e8a] hover:bg-sky-100 bg-sky-50 border border-sky-200/70 px-3.5 py-1.5 rounded-full transition">
             ✏️ 사장님 정보 직접 수정
           </button>
         </div>
@@ -517,66 +503,84 @@
       openModal('detailModal');
     }
 
-    // 사장님 직접 수정 입력 폼 화면 (최초 PIN 등록 및 수정 기능 포함)
+    // 사장님 직접 수정 화면 오픈 (상호명 + 카테고리 & 아이콘 자동 동기화 + 최초 PIN 등록)
     function openEditMode(id) {
       const store = STORES_DATA.find(s => s.id === id);
       if (!store) return;
 
+      const categoryOptions = CATEGORY_META
+        .filter(c => c.key !== 'all')
+        .map(c => `<option value="${c.key}" ${store.catKey === c.key ? 'selected' : ''}>${c.icon} ${c.label}</option>`)
+        .join('');
+
       document.getElementById('detailModalContent').innerHTML = `
-        <div class="flex items-center justify-between border-b-2 border-black pb-3">
+        <div class="flex items-center justify-between border-b border-sky-100 pb-3">
           <div>
-            <span class="inline-block bg-[#FFE812] border border-black px-1.5 py-0.5 rounded text-[10px] font-black text-black">OWNER EDIT MODE</span>
-            <h2 class="text-lg font-black text-black mt-0.5">${store.name}</h2>
+            <span class="text-[11px] font-bold text-[#0077b6]">사장님 전용 수정 모드</span>
+            <h2 class="text-lg font-black text-slate-900">${store.name}</h2>
           </div>
-          <button onclick="openStoreDetail(${store.id})" class="text-xs font-black text-black bg-neutral-200 px-3 py-1.5 rounded-xl nb-btn">취소</button>
+          <button onclick="openStoreDetail(${store.id})" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">취소</button>
         </div>
 
         <form onsubmit="submitStoreEdit(event, ${store.id})" class="mt-3 space-y-3 text-xs">
-          <div class="bg-[#FFE812] border-2 border-black shadow-[3px_3px_0px_#000] rounded-xl p-3">
-            <label class="block font-black text-black mb-1">🔐 비밀번호 (PIN) 설정 및 입력</label>
-            <input type="password" id="edit_pin" required placeholder="처음이시면 사용할 4자리 번호를 입력하세요" class="w-full bg-white border-2 border-black rounded-lg px-3 py-2 text-xs font-black outline-none" />
-            <p class="text-[10px] font-bold text-black/80 mt-1">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
-          </div>
-
-          <div>
-            <label class="block font-black text-black mb-1">🏷️ 한줄 소개 / 주요 메뉴</label>
-            <input type="text" id="edit_subTag" value="${store.subTag || ''}" class="w-full border-2 border-black rounded-lg px-3 py-2 font-bold outline-none focus:bg-[#FFFBEB]" />
-          </div>
-
-          <div>
-            <label class="block font-black text-black mb-1">⏰ 영업시간</label>
-            <input type="text" id="edit_hours" value="${store.hours || ''}" class="w-full border-2 border-black rounded-lg px-3 py-2 font-bold outline-none focus:bg-[#FFFBEB]" />
+          <div class="bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3">
+            <label class="block font-extrabold text-[#9a3412] mb-1">🔐 비밀번호 (PIN) 설정 및 입력</label>
+            <input type="password" id="edit_pin" required placeholder="처음이시면 사용할 4자리 번호를 입력하세요" class="w-full bg-white border border-[#fdba74] rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+            <p class="text-[10px] text-[#c2410c] mt-1">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block font-black text-black mb-1">📞 전화번호</label>
-              <input type="text" id="edit_phone" value="${store.phone || ''}" class="w-full border-2 border-black rounded-lg px-3 py-2 font-bold outline-none focus:bg-[#FFFBEB]" />
+              <label class="block font-bold text-slate-700 mb-1">🏪 상호명</label>
+              <input type="text" id="edit_name" value="${store.name || ''}" required class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
             </div>
             <div>
-              <label class="block font-black text-black mb-1">🅿️ 주차 여부</label>
-              <input type="text" id="edit_parking" value="${store.parking || ''}" placeholder="예: 가능, 불가, 4대가능" class="w-full border-2 border-black rounded-lg px-3 py-2 font-bold outline-none focus:bg-[#FFFBEB]" />
+              <label class="block font-bold text-slate-700 mb-1">📂 업종 카테고리 (아이콘 연동)</label>
+              <select id="edit_catKey" class="w-full bg-white border border-sky-200 rounded-xl px-2.5 py-2 font-medium outline-none focus:border-[#0077b6]">
+                ${categoryOptions}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">🏷️ 한줄 소개 / 주요 메뉴</label>
+            <input type="text" id="edit_subTag" value="${store.subTag || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">⏰ 영업시간</label>
+            <input type="text" id="edit_hours" value="${store.hours || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">📞 전화번호</label>
+              <input type="text" id="edit_phone" value="${store.phone || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">🅿️ 주차 여부</label>
+              <input type="text" id="edit_parking" value="${store.parking || ''}" placeholder="예: 가능, 불가, 4대가능" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block font-black text-black mb-1">👥 단체석</label>
-              <input type="text" id="edit_group" value="${store.group || ''}" placeholder="예: 가능, 60석, -" class="w-full border-2 border-black rounded-lg px-3 py-2 font-bold outline-none focus:bg-[#FFFBEB]" />
+              <label class="block font-bold text-slate-700 mb-1">👥 단체석</label>
+              <input type="text" id="edit_group" value="${store.group || ''}" placeholder="예: 가능, 60석, -" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
             </div>
             <div>
-              <label class="block font-black text-black mb-1">📅 예약 여부</label>
-              <input type="text" id="edit_res" value="${store.res || ''}" placeholder="예: 가능, 전화문의, -" class="w-full border-2 border-black rounded-lg px-3 py-2 font-bold outline-none focus:bg-[#FFFBEB]" />
+              <label class="block font-bold text-slate-700 mb-1">📅 예약 여부</label>
+              <input type="text" id="edit_res" value="${store.res || ''}" placeholder="예: 가능, 전화문의, -" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
             </div>
           </div>
 
           <div>
-            <label class="block font-black text-black mb-1">📍 상세 주소</label>
-            <input type="text" id="edit_addr" value="${store.addr || ''}" class="w-full border-2 border-black rounded-lg px-3 py-2 font-bold outline-none focus:bg-[#FFFBEB]" />
+            <label class="block font-bold text-slate-700 mb-1">📍 상세 주소</label>
+            <input type="text" id="edit_addr" value="${store.addr || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
           </div>
 
-          <button type="submit" id="saveEditBtn" class="w-full bg-[#4ADE80] text-black font-black py-3.5 rounded-xl nb-btn text-sm mt-2">
-            💾 저장하고 즉시 반영하기
+          <button type="submit" id="saveEditBtn" class="w-full bg-gradient-to-r from-[#0066cc] to-[#004aad] hover:opacity-95 text-white font-bold py-3.5 rounded-full shadow-md transition mt-2">
+            저장하고 즉시 반영하기
           </button>
         </form>
       `;
@@ -591,11 +595,18 @@
 
       const btn = document.getElementById('saveEditBtn');
       btn.disabled = true;
-      btn.textContent = "저장 중입니다... 잠시만 기다려주세요 ⏳";
+      btn.textContent = "저장 중입니다... 잠시만 기다려주세요";
+
+      const selectedCatKey = document.getElementById('edit_catKey').value;
+      const selectedCatObj = CATEGORY_META.find(c => c.key === selectedCatKey);
 
       const payload = {
         id: id,
         pin: document.getElementById('edit_pin').value.trim(),
+        name: document.getElementById('edit_name').value.trim(),
+        catKey: selectedCatKey,
+        catLabel: selectedCatObj ? selectedCatObj.label : '',
+        icon: selectedCatObj ? selectedCatObj.icon : '🏛️',
         subTag: document.getElementById('edit_subTag').value.trim(),
         hours: document.getElementById('edit_hours').value.trim(),
         phone: document.getElementById('edit_phone').value.trim(),
@@ -608,6 +619,9 @@
       try {
         const res = await fetch(GOOGLE_API_URL, {
           method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
@@ -619,13 +633,13 @@
         } else {
           alert("❌ " + data.message);
           btn.disabled = false;
-          btn.textContent = "💾 저장하고 즉시 반영하기";
+          btn.textContent = "저장하고 즉시 반영하기";
         }
       } catch (err) {
         console.error(err);
         alert("통신 오류가 발생했습니다. 다시 시도해 주세요.");
         btn.disabled = false;
-        btn.textContent = "💾 저장하고 즉시 반영하기";
+        btn.textContent = "저장하고 즉시 반영하기";
       }
     }
 
@@ -638,23 +652,25 @@
       if (candidates.length === 0) return;
       const pick = candidates[Math.floor(Math.random() * candidates.length)];
       const style = CAT_STYLES[pick.catKey] || CAT_STYLES.food;
+      const catObjForIcon = CATEGORY_META.find(c => c.key === pick.catKey);
+      const pickIcon = pick.icon || (catObjForIcon ? catObjForIcon.icon : '🧭');
 
       document.getElementById('infoModalContent').innerHTML = `
         <div class="text-center">
-          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border-2 border-black shadow-[3px_3px_0px_#000] ${style.iconBg} text-4xl mb-2">${pick.icon || '🎲'}</div>
-          <div class="block"><span class="bg-[#FFE812] border border-black px-2 py-0.5 rounded text-xs font-black">🎉 오늘의 추천 매장!</span></div>
-          <h3 class="text-xl font-black text-black mt-2">${pick.name}</h3>
-          <span class="inline-block mt-1.5 text-xs font-black px-2.5 py-0.5 rounded-md border-[1.5px] ${style.tagBg}">${pick.subTag || pick.catLabel}</span>
-          <div class="mt-3 bg-[#FFFDF5] border-2 border-black rounded-xl p-3 text-xs font-bold text-black space-y-1 text-left">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-t-full rounded-b-2xl border ${style.iconBg} text-4xl mb-2 pt-1">${pickIcon}</div>
+          <div class="text-xs font-extrabold text-[#e07a5f]">오늘의 지중해마을 추천 매장!</div>
+          <h3 class="text-xl font-black text-slate-900 mt-1">${pick.name}</h3>
+          <span class="inline-block mt-1.5 text-xs font-extrabold px-3 py-0.5 rounded-full border ${style.tagBg}">${pick.subTag || pick.catLabel}</span>
+          <div class="mt-3 bg-[#f4f9fd] rounded-2xl p-3.5 text-xs text-slate-600 space-y-1 text-left border border-sky-100">
             <div>📍 <strong>위치:</strong> ${pick.addr}</div>
             <div>⏰ <strong>영업시간:</strong> ${pick.hours}</div>
             <div>👥 <strong>단체석:</strong> ${pick.group} / 🅿️ <strong>주차:</strong> ${pick.parking}</div>
           </div>
           <div class="grid grid-cols-2 gap-2 mt-4">
-            <button onclick="openRandomPicker()" class="bg-[#FFE812] text-black text-xs font-black py-2.5 rounded-xl nb-btn">🔄 다시 뽑기</button>
-            <button onclick="closeModal('infoModal'); openStoreDetail(${pick.id});" class="bg-[#38BDF8] text-black text-xs font-black py-2.5 rounded-xl nb-btn">상세정보 보기</button>
+            <button onclick="openRandomPicker()" class="bg-sky-50 hover:bg-sky-100 text-[#023e8a] text-xs font-bold py-2.5 rounded-full border border-sky-200">🔄 다시 뽑기</button>
+            <button onclick="closeModal('infoModal'); openStoreDetail(${pick.id});" class="bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold py-2.5 rounded-full">상세정보 보기</button>
           </div>
-          <button onclick="closeModal('infoModal')" class="mt-3 text-xs font-black text-neutral-500 underline">닫기</button>
+          <button onclick="closeModal('infoModal')" class="mt-3 text-xs text-slate-400 hover:text-slate-600">닫기</button>
         </div>
       `;
       openModal('infoModal');
@@ -664,33 +680,33 @@
       let html = '';
       if (type === 'notice') {
         html = `
-          <div class="flex justify-between items-center mb-3 pb-2 border-b-2 border-black">
-            <h3 class="text-base font-black text-black">📢 탕정팰리스골목형상가 안내</h3>
-            <button onclick="closeModal('infoModal')" class="w-7 h-7 rounded-lg bg-[#FF6B6B] border-2 border-black font-black text-xs">✕</button>
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-[#023e8a]">🏛️ 탕정 지중해마을 상가 안내</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
           </div>
-          <p class="text-xs font-bold text-neutral-800 leading-relaxed">
-            충남 아산시 탕정면로 및 삼성트라팰리스 중심상가 일대에 위치한 <strong class="bg-[#FFE812] px-1">총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 디렉토리입니다.<br><br>
-            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 영업시간과 메뉴 안내를 직접 수정하실 수 있습니다.
+          <p class="text-xs text-slate-600 leading-relaxed">
+            이국적인 산토리니와 프로방스 감성이 어우러진 충남 아산시 탕정면로 및 지중해마을 일대 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 가이드입니다.<br><br>
+            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 카테고리, 영업시간, 메뉴 안내 등을 직접 수정하실 수 있습니다.
           </p>
         `;
       } else if (type === 'map') {
         html = `
-          <div class="flex justify-between items-center mb-3 pb-2 border-b-2 border-black">
-            <h3 class="text-base font-black text-black">🗺️ 오시는 길 안내</h3>
-            <button onclick="closeModal('infoModal')" class="w-7 h-7 rounded-lg bg-[#FF6B6B] border-2 border-black font-black text-xs">✕</button>
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-[#023e8a]">🗺️ 오시는 길 안내</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
           </div>
-          <div class="text-xs font-bold text-neutral-800 space-y-2 leading-relaxed">
-            <p><strong>• 중심 구역:</strong> 충남 아산시 탕정면로 37 (트라팰리스 중심상가) 및 탕정면로8번길 일대</p>
-            <a href="https://map.naver.com/v5/search/${encodeURIComponent('충남 아산시 탕정면로 37')}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#4ADE80] text-black font-black py-3 rounded-xl nb-btn mt-3">네이버 지도로 전체 위치 보기</a>
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong>• 중심 구역:</strong> 충남 아산시 탕정면 탕정면로8번길 (지중해마을) 및 탕정면로 37 일대</p>
+            <a href="https://map.naver.com/v5/search/${encodeURIComponent('충남 아산시 탕정 지중해마을')}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#2a9d8f] text-white font-bold py-3 rounded-full mt-3 shadow-xs">네이버 지도로 지중해마을 보기</a>
           </div>
         `;
       } else {
         html = `
-          <div class="flex justify-between items-center mb-3 pb-2 border-b-2 border-black">
-            <h3 class="text-base font-black text-black">🎁 골목형상점가 온누리 혜택</h3>
-            <button onclick="closeModal('infoModal')" class="w-7 h-7 rounded-lg bg-[#FF6B6B] border-2 border-black font-black text-xs">✕</button>
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-[#023e8a]">🎁 골목형상점가 온누리 혜택</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
           </div>
-          <div class="text-xs font-bold text-neutral-800 space-y-2 leading-relaxed">
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
             <p>• <strong>온누리상품권 가맹 혜택:</strong> 골목형상점가 지정에 따라 온누리상품권(지류·모바일·카드형) 사용 및 할인 혜택을 누리실 수 있습니다.</p>
           </div>
         `;
