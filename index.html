@@ -130,7 +130,7 @@
           type="text"
           id="searchInput"
           oninput="handleSearch()"
-          placeholder="무엇을 찾으세요? (예: 짜장면, 짬뽕, 삼겹살, 커피, 약국)"
+          placeholder="무엇을 찾으세요? (예: 과일, 햄버거, 파스타, 피자, 짜장면)"
           class="w-full bg-white border-2 border-sky-200/80 focus:border-[#0077b6] rounded-full pl-10 pr-9 py-2.5 text-[13px] font-medium text-slate-900 placeholder:text-slate-400 outline-none shadow-xs transition"
         />
         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sky-100 text-[#0077b6] text-xs items-center justify-center font-bold">✕</button>
@@ -209,7 +209,7 @@
         randomSub: '지중해마을 골목 산책 중 고민될 때!',
         randomTitle: '오늘 어디 가지? 랜덤 매장 뽑기',
         randomBtn: '뽑기 ›',
-        searchPlaceholder: '무엇을 찾으세요? (예: 짜장면, 짬뽕, 삼겹살, 커피, 약국)',
+        searchPlaceholder: '무엇을 찾으세요? (예: 과일, 햄버거, 파스타, 피자, 짜장면)',
         allStoresHeading: '전체 매장',
         unit: '곳',
         reset: '초기화 ✕',
@@ -254,7 +254,7 @@
         randomSub: 'Strolling through the village?',
         randomTitle: 'Random Store Picker',
         randomBtn: 'Pick ›',
-        searchPlaceholder: 'Search items or stores (e.g. Jajangmyeon, BBQ, Coffee)',
+        searchPlaceholder: 'Search items or stores (e.g. Fruit, Burger, Pasta, Pizza)',
         allStoresHeading: 'All Stores',
         unit: ' stores',
         reset: 'Reset ✕',
@@ -299,7 +299,7 @@
         randomSub: '地中海村の散策中に迷ったら！',
         randomTitle: '今日どこ行く？ランダム店舗選び',
         randomBtn: '選ぶ ›',
-        searchPlaceholder: '何をお探しですか？（例：ジャージャー麺、焼肉、カフェ）',
+        searchPlaceholder: '何をお探しですか？（例：フルーツ、ハンバーガー、パスタ、ピザ）',
         allStoresHeading: '全店舗',
         unit: '店舗',
         reset: 'リセット ✕',
@@ -344,7 +344,7 @@
         randomSub: '漫步地中海村不知道去哪家？',
         randomTitle: '今天去哪儿？随机抽取店铺',
         randomBtn: '抽取 ›',
-        searchPlaceholder: '想找什么？（例如：炸酱面、烤肉、咖啡、药店）',
+        searchPlaceholder: '想找什么？（例如：水果、汉堡、意面、披萨、炸酱面）',
         allStoresHeading: '全部店铺',
         unit: '家',
         reset: '重置 ✕',
@@ -421,44 +421,60 @@
       edu: { bar: 'bg-[#3b82f6]', iconBg: 'bg-[#eff6ff] border-[#bfdbfe]', tagBg: 'bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]', catText: 'text-[#1d4ed8]' }
     };
 
-    // ✨ 상호명 및 한줄소개/키워드를 분석해 알맞은 아이콘을 자동으로 부여하는 스마트 함수
+    // ✨ 과일, 햄버거, 파스타/피자, 중식, 고기 등 메뉴 및 한줄소개 맞춤 스마트 아이콘 자동 부여 함수
     function getSmartStoreIcon(store) {
       const text = `${store.name || ''} ${store.subTag || ''} ${store.keywords || ''}`.toLowerCase();
 
-      // 1. 고기·구이류
+      // 1. 과일류 (남다른 과일 가게 등)
+      if (/과일|제철과일|과일가게/.test(text)) return '🍎';
+      
+      // 2. 햄버거·패스트푸드 (롯데리아 등)
+      if (/햄버거|버거|패스트푸드/.test(text)) return '🍔';
+
+      // 3. 파스타·피자·양식 (티볼리 등)
+      if (/파스타|피자|화덕피자|스테이크|양식|이탈리안/.test(text)) {
+        if (/피자/.test(text)) return '🍕';
+        return '🍝';
+      }
+
+      // 4. 고기·구이류
       if (/삼겹살|갈비|고기|구이|목살|한우|뒷고기|쪽갈비|막창|곱창|대창/.test(text)) {
         if (/곱창|막창|대창/.test(text)) return '🔥';
         if (/쪽갈비|등갈비/.test(text)) return '🍖';
         return '🥩';
       }
-      // 2. 중식 (짜장면, 짬뽕, 탕수육 등)
+
+      // 5. 중식 (짜장면, 짬뽕, 탕수육 등)
       if (/짜장|짬뽕|탕수육|중식|마라탕|마라샹궈|양꼬치|중화요리/.test(text)) {
         if (/양꼬치/.test(text)) return '🍢';
         return '🥟';
       }
-      // 3. 일식·회·초밥·어묵
+
+      // 6. 일식·회·초밥·어묵
       if (/초밥|스시|회 |횟집|활어|매운탕|사케|어묵|오뎅/.test(text)) {
         if (/어묵|오뎅/.test(text)) return '🍢';
         if (/초밥|스시/.test(text)) return '🍣';
         return '🐟';
       }
-      // 4. 한식·백반·찌개·족발·오리
+
+      // 7. 한식·백반·찌개·족발·오리
       if (/김치찌개|백반|국밥|보쌈|족발|찌개|불고기|오리|한식/.test(text)) {
         if (/족발|보쌈/.test(text)) return '🍖';
         if (/오리/.test(text)) return '🦆';
         return '🍚';
       }
-      // 5. 치킨·호프·주점
+
+      // 8. 치킨·호프·주점
       if (/치킨|통닭|닭강정/.test(text)) return '🍗';
       if (/맥주|호프|포차|술집|이자카야|하이볼/.test(text)) return '🍺';
       
-      // 6. 카페·디저트·베이커리·떡
+      // 9. 카페·디저트·베이커리·떡
       if (/커피|카페|라떼|아메리카노/.test(text)) return '☕';
       if (/아이스크림|디저트|케이크|마카롱/.test(text)) return '🍨';
       if (/빵|베이커리|제과|파리바게뜨/.test(text)) return '🥐';
       if (/떡|방앗간|답례떡/.test(text)) return '🍡';
 
-      // 7. 전문 업종 (뷰티, 약국, 부동산, 학원 등)
+      // 10. 전문 업종 (뷰티, 약국, 부동산, 학원 등)
       if (/안경/.test(text)) return '👓';
       if (/꽃|플라워/.test(text)) return '💐';
       if (/미용|헤어|살롱/.test(text)) return '💇';
