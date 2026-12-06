@@ -16,7 +16,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 산토리니 블루 그라데이션 & 회벽 카드 질감 */
     .santorini-header {
       background: linear-gradient(135deg, #004aad 0%, #0077b6 55%, #0096c7 100%);
     }
@@ -41,7 +40,7 @@
 <body class="min-h-screen flex justify-center">
   <div class="w-full max-w-[480px] bg-[#f4f9fd] min-h-screen shadow-2xl shadow-sky-900/10 relative pb-28">
     
-    <!-- 상단 다국어 안내 바 (딥 에게해 블루) -->
+    <!-- 상단 다국어 안내 바 -->
     <header class="bg-[#023e8a] text-white px-4 pt-2.5 pb-3 sticky top-0 z-30 shadow-md border-b border-sky-400/20">
       <div class="flex items-center justify-between mb-1.5">
         <div class="flex items-center gap-1.5 text-[11px] text-sky-200 font-semibold">
@@ -72,7 +71,6 @@
       <div class="absolute left-6 bottom-6 w-24 h-24 rounded-full bg-sky-300/15 blur-lg pointer-events-none"></div>
 
       <div class="flex items-center gap-3.5 relative z-10">
-        <!-- 산토리니 파란 돔 & 하얀 아치 일러스트 아이콘 -->
         <div class="w-16 h-16 rounded-2xl bg-white/95 text-[#0057b8] flex items-center justify-center shrink-0 shadow-lg border-2 border-sky-200">
           <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 30C18 21.1634 24.268 14 32 14C39.732 14 46 21.1634 46 30H18Z" fill="#0066CC"/>
@@ -97,18 +95,16 @@
         </div>
       </div>
 
-      <!-- 하단 지중해 물결(Wave) SVG 경계선 -->
       <svg class="absolute bottom-0 left-0 w-full h-5 text-[#f4f9fd]" viewBox="0 0 1440 48" fill="none" preserveAspectRatio="none">
         <path d="M0 24C240 48 480 0 720 24C960 48 1200 0 1440 24V48H0V24Z" fill="currentColor"/>
       </svg>
     </section>
 
-    <!-- 상단 요약 카드 & 랜덤 뽑기 (하얀 회벽 카드) -->
+    <!-- 상단 요약 카드 & 랜덤 뽑기 -->
     <section class="px-4 -mt-2 relative z-10">
       <div class="bg-white rounded-3xl p-3.5 shadow-md shadow-sky-900/5 border border-sky-100">
         <div class="grid grid-cols-4 gap-1.5" id="summaryChips"></div>
 
-        <!-- 테라코타 & 선셋 골드 포인트 랜덤 추천 배너 -->
         <button onclick="openRandomPicker()" class="w-full mt-3 bg-gradient-to-r from-[#fff8f3] via-[#fff1e6] to-[#fef3c7] hover:brightness-98 border border-[#fed7aa] rounded-2xl p-2.5 flex items-center justify-between text-left transition active:scale-[0.99]">
           <div class="flex items-center gap-2.5">
             <div class="w-10 h-10 rounded-2xl bg-white border border-[#fdba74] flex items-center justify-center text-xl shadow-xs shrink-0">🧭</div>
@@ -166,7 +162,7 @@
       </div>
     </main>
 
-    <!-- 하단 퀵 안내 바 (산토리니 블루 & 골드) -->
+    <!-- 하단 퀵 안내 바 -->
     <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-4 flex items-center justify-between pointer-events-none z-20">
       <div class="flex gap-1.5 pointer-events-auto shadow-lg shadow-sky-950/20 rounded-full bg-[#023e8a]/95 backdrop-blur-xs p-1.5 border border-sky-400/30">
         <button onclick="openInfoModal('notice')" class="text-white text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-white/15 transition">🏛️ 상가안내</button>
@@ -196,7 +192,7 @@
 
   <script>
     // ★ 여기에 배포한 구글 Apps Script 웹 앱 URL을 넣어주세요 ★
-    const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbxHj2mcNAxyiU-BHd2b85GsAzT4kVBxCPmxij0H5HoACOrq7YhL0YjwOXF_eU3vGYD8Dw/exec"; 
+    const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbxUWupNcF4X_8ydWb8YME1XX2RGzdzL3ssGpV-lOmSRlDdzx3KSU4D_1MR0NK37jhDPmA/exec"; 
 
     let STORES_DATA = [];
     let currentLang = 'ko';
@@ -227,7 +223,6 @@
       { key: 'trapalace', label: '트라팰리스상가', icon: '🏢', check: s => s.isTrapalace }
     ];
 
-    // 지중해 마을 건축물(테라코타, 선셋, 올리브, 에게해 블루, 라벤더) 컬러 팔레트
     const CAT_STYLES = {
       food: { bar: 'bg-[#e07a5f]', iconBg: 'bg-[#fff5f2] border-[#f4a28c]', tagBg: 'bg-[#fff5f2] text-[#c2410c] border-[#fed7aa]', catText: 'text-[#c2410c]' },
       pub: { bar: 'bg-[#f59e0b]', iconBg: 'bg-[#fffbeb] border-[#fde68a]', tagBg: 'bg-[#fffbeb] text-[#b45309] border-[#fde68a]', catText: 'text-[#b45309]' },
@@ -421,7 +416,6 @@
           <div class="w-1.5 shrink-0 ${style.bar}"></div>
           <div class="p-3.5 flex-1 min-w-0">
             <div class="flex items-start gap-3">
-              <!-- 산토리니 아치형 아이콘 프레임 -->
               <div class="w-[54px] h-[54px] rounded-t-full rounded-b-2xl border ${style.iconBg} flex flex-col items-center justify-center shrink-0 pt-1">
                 <span class="text-2xl leading-none">${storeIcon}</span>
                 <span class="text-[9px] font-extrabold ${style.catText} mt-1 tracking-tighter">${store.catLabel.split('·')[0]}</span>
@@ -503,7 +497,23 @@
       openModal('detailModal');
     }
 
-    // 사장님 직접 수정 화면 오픈 (상호명 + 카테고리 & 아이콘 자동 동기화 + 최초 PIN 등록)
+    // 새 비밀번호 입력칸 열기/닫기 토글
+    function togglePinChangeBox() {
+      const box = document.getElementById('pinChangeFields');
+      const btn = document.getElementById('togglePinChangeBtn');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        btn.textContent = '비밀번호 변경 취소 ✕';
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('edit_new_pin').value = '';
+        document.getElementById('edit_new_pin_confirm').value = '';
+        btn.textContent = '🔄 비밀번호 변경하기';
+      }
+    }
+
+    // 사장님 직접 수정 화면 오픈 (비밀번호 변경 기능 포함)
     function openEditMode(id) {
       const store = STORES_DATA.find(s => s.id === id);
       if (!store) return;
@@ -523,10 +533,30 @@
         </div>
 
         <form onsubmit="submitStoreEdit(event, ${store.id})" class="mt-3 space-y-3 text-xs">
-          <div class="bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3">
-            <label class="block font-extrabold text-[#9a3412] mb-1">🔐 비밀번호 (PIN) 설정 및 입력</label>
-            <input type="password" id="edit_pin" required placeholder="처음이시면 사용할 4자리 번호를 입력하세요" class="w-full bg-white border border-[#fdba74] rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
-            <p class="text-[10px] text-[#c2410c] mt-1">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
+          <!-- 현재 비밀번호 & 새 비밀번호 변경 영역 -->
+          <div class="bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="font-extrabold text-[#9a3412]">🔐 현재 비밀번호 (PIN)</label>
+              <button type="button" id="togglePinChangeBtn" onclick="togglePinChangeBox()" class="text-[11px] font-bold text-[#0066cc] bg-white border border-sky-200 px-2.5 py-1 rounded-full hover:bg-sky-50 transition">
+                🔄 비밀번호 변경하기
+              </button>
+            </div>
+            <input type="password" id="edit_pin" required placeholder="현재 비밀번호 입력 (최초 등록 시 새 4자리 이상 입력)" class="w-full bg-white border border-[#fdba74] rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+            
+            <!-- 비밀번호 변경 입력칸 (토글 시 표시) -->
+            <div id="pinChangeFields" class="hidden pt-2 border-t border-[#fed7aa]/80 space-y-2">
+              <div>
+                <label class="block font-bold text-[#023e8a] mb-1">🆕 변경할 새 비밀번호 (4자리 이상)</label>
+                <input type="password" id="edit_new_pin" placeholder="새 비밀번호 입력" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+              </div>
+              <div>
+                <label class="block font-bold text-[#023e8a] mb-1">✅ 새 비밀번호 다시 입력</label>
+                <input type="password" id="edit_new_pin_confirm" placeholder="새 비밀번호 한 번 더 입력" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+              </div>
+              <p class="text-[10px] text-[#0066cc]">※ 매장 정보 수정 없이 비밀번호만 변경하고 싶으시면 하단 저장 버튼을 바로 누르세요.</p>
+            </div>
+
+            <p class="text-[10px] text-[#c2410c]">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -593,6 +623,24 @@
         return;
       }
 
+      const currentPin = document.getElementById('edit_pin').value.trim();
+      const newPin = document.getElementById('edit_new_pin') ? document.getElementById('edit_new_pin').value.trim() : '';
+      const newPinConfirm = document.getElementById('edit_new_pin_confirm') ? document.getElementById('edit_new_pin_confirm').value.trim() : '';
+
+      // 새 비밀번호 변경 입력 시 클라이언트 사전 검증
+      if (newPin || newPinConfirm) {
+        if (newPin.length < 4) {
+          alert("❌ 변경할 새 비밀번호는 4자리 이상으로 입력해주세요.");
+          document.getElementById('edit_new_pin').focus();
+          return;
+        }
+        if (newPin !== newPinConfirm) {
+          alert("❌ 새 비밀번호와 새 비밀번호 확인이 일치하지 않습니다.");
+          document.getElementById('edit_new_pin_confirm').focus();
+          return;
+        }
+      }
+
       const btn = document.getElementById('saveEditBtn');
       btn.disabled = true;
       btn.textContent = "저장 중입니다... 잠시만 기다려주세요";
@@ -602,7 +650,8 @@
 
       const payload = {
         id: id,
-        pin: document.getElementById('edit_pin').value.trim(),
+        pin: currentPin,
+        newPin: newPin,
         name: document.getElementById('edit_name').value.trim(),
         catKey: selectedCatKey,
         catLabel: selectedCatObj ? selectedCatObj.label : '',
@@ -686,7 +735,7 @@
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
             이국적인 산토리니와 프로방스 감성이 어우러진 충남 아산시 탕정면로 및 지중해마을 일대 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 가이드입니다.<br><br>
-            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 카테고리, 영업시간, 메뉴 안내 등을 직접 수정하실 수 있습니다.
+            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 카테고리, 영업시간, 메뉴 안내 및 비밀번호를 직접 수정하실 수 있습니다.
           </p>
         `;
       } else if (type === 'map') {
