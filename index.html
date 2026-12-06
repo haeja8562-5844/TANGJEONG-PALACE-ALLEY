@@ -141,6 +141,7 @@
         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sky-100 text-[#0077b6] text-xs items-center justify-center font-bold">✕</button>
       </div>
 
+      <!-- 세분화된 13개 카테고리 그리드 (모바일 4열 배치) -->
       <div class="grid grid-cols-4 gap-1.5 mt-3.5" id="categoryGrid"></div>
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 pb-1" id="facilityFilters"></div>
     </section>
@@ -247,7 +248,21 @@
         navMap: '🗺️ 오시는길',
         navBenefit: '🎁 온누리혜택',
         summary: ['전체 상가', '음식점', '치킨·주점', '카페·디저트'],
-        cats: { all: '전체보기', food: '음식점', pub: '치킨·주점', cafe: '카페·디저트', mart: '마트·떡·빵', life: '뷰티·약국·생활', edu: '학원·교육' },
+        cats: {
+          all: '전체보기',
+          food: '음식점',
+          chicken: '치킨',
+          pub: '주점',
+          cafe: '카페',
+          dessert: '디저트',
+          mart: '마트',
+          tteok: '떡',
+          bakery: '빵',
+          beauty: '뷰티',
+          pharmacy: '약국',
+          life: '생활',
+          edu: '학원·교육'
+        },
         facs: { openNow: '지금 영업중', group: '단체석 완비', parking: '주차 가능', res: '예약 가능', trapalace: '트라팰리스상가' },
         shareCopied: '매장 공유 링크가 복사되었습니다!\n카카오톡이나 메시지에 붙여넣어 공유해 보세요:'
       },
@@ -288,7 +303,21 @@
         navMap: '🗺️ Directions',
         navBenefit: '🎁 Voucher',
         summary: ['All Stores', 'Restaurants', 'Chicken & Pub', 'Cafe & Dessert'],
-        cats: { all: 'All', food: 'Restaurants', pub: 'Chicken & Pub', cafe: 'Cafe & Dessert', mart: 'Mart & Bakery', life: 'Beauty & Life', edu: 'Academy' },
+        cats: {
+          all: 'All',
+          food: 'Restaurants',
+          chicken: 'Chicken',
+          pub: 'Pub & Bar',
+          cafe: 'Cafe',
+          dessert: 'Dessert',
+          mart: 'Mart',
+          tteok: 'Rice Cake',
+          bakery: 'Bakery',
+          beauty: 'Beauty',
+          pharmacy: 'Pharmacy',
+          life: 'Living',
+          edu: 'Academy'
+        },
         facs: { openNow: 'Open Now', group: 'Group Seats', parking: 'Parking', res: 'Reservation', trapalace: 'TraPalace' },
         shareCopied: 'Store link copied to clipboard!\nPaste it into KakaoTalk or messages to share:'
       },
@@ -329,7 +358,21 @@
         navMap: '🗺️ アクセス',
         navBenefit: '🎁 商品券特典',
         summary: ['全店舗', '飲食店', 'チキン・酒場', 'カフェ・甘味'],
-        cats: { all: 'すべて', food: '飲食店', pub: 'チキン・酒場', cafe: 'カフェ・甘味', mart: 'マート・パン', life: '美容・薬局・生活', edu: '学院・教育' },
+        cats: {
+          all: 'すべて',
+          food: '飲食店',
+          chicken: 'チキン',
+          pub: '酒場・バー',
+          cafe: 'カフェ',
+          dessert: 'デザート',
+          mart: 'マート',
+          tteok: '餅・和菓子',
+          bakery: 'パン',
+          beauty: 'ビューティー',
+          pharmacy: '薬局',
+          life: '生活用品',
+          edu: '学院・教育'
+        },
         facs: { openNow: '営業中', group: '団体席完備', parking: '駐車可能', res: '予約可能', trapalace: 'トラパレス' },
         shareCopied: '店舗の共有リンクをコピーしました！\nLINEやカカオトークに貼り付けて共有できます：'
       },
@@ -370,19 +413,40 @@
         navMap: '🗺️ 交通路线',
         navBenefit: '🎁 优惠券福利',
         summary: ['全部商户', '美食餐厅', '炸鸡·酒馆', '咖啡·甜点'],
-        cats: { all: '全部', food: '美食餐厅', pub: '炸鸡·酒馆', cafe: '咖啡·甜点', mart: '超市·糕点', life: '美容·药店·生活', edu: '培训·教育' },
+        cats: {
+          all: '全部',
+          food: '美食餐厅',
+          chicken: '炸鸡',
+          pub: '酒馆',
+          cafe: '咖啡',
+          dessert: '甜点',
+          mart: '超市',
+          tteok: '年糕',
+          bakery: '面包',
+          beauty: '美容美发',
+          pharmacy: '药店',
+          life: '生活服务',
+          edu: '培训·教育'
+        },
         facs: { openNow: '营业中', group: '团体包间', parking: '可停车', res: '可预约', trapalace: 'TraPalace商街' },
         shareCopied: '已复制店铺分享链接！\n可直接粘贴到微信或KakaoTalk分享：'
       }
     };
 
+    // 세분화된 13개 카테고리 메타데이터
     const CATEGORY_META = [
       { key: 'all', icon: '🏛️' },
       { key: 'food', icon: '🍽️' },
-      { key: 'pub', icon: '🍗' },
+      { key: 'chicken', icon: '🍗' },
+      { key: 'pub', icon: '🍺' },
       { key: 'cafe', icon: '☕' },
+      { key: 'dessert', icon: '🍰' },
       { key: 'mart', icon: '🛒' },
-      { key: 'life', icon: '💄' },
+      { key: 'tteok', icon: '🍡' },
+      { key: 'bakery', icon: '🥐' },
+      { key: 'beauty', icon: '💄' },
+      { key: 'pharmacy', icon: '💊' },
+      { key: 'life', icon: '🌿' },
       { key: 'edu', icon: '📚' }
     ];
 
@@ -396,12 +460,46 @@
 
     const CAT_STYLES = {
       food: { bar: 'bg-[#e07a5f]', iconBg: 'bg-[#fff5f2] border-[#f4a28c]', tagBg: 'bg-[#fff5f2] text-[#c2410c] border-[#fed7aa]', catText: 'text-[#c2410c]' },
-      pub: { bar: 'bg-[#f59e0b]', iconBg: 'bg-[#fffbeb] border-[#fde68a]', tagBg: 'bg-[#fffbeb] text-[#b45309] border-[#fde68a]', catText: 'text-[#b45309]' },
+      chicken: { bar: 'bg-[#f59e0b]', iconBg: 'bg-[#fffbeb] border-[#fde68a]', tagBg: 'bg-[#fffbeb] text-[#b45309] border-[#fde68a]', catText: 'text-[#b45309]' },
+      pub: { bar: 'bg-[#d97706]', iconBg: 'bg-[#fef3c7] border-[#fcd34d]', tagBg: 'bg-[#fef3c7] text-[#92400e] border-[#fcd34d]', catText: 'text-[#92400e]' },
       cafe: { bar: 'bg-[#0096c7]', iconBg: 'bg-[#f0f9ff] border-[#bae6fd]', tagBg: 'bg-[#f0f9ff] text-[#0369a1] border-[#bae6fd]', catText: 'text-[#0369a1]' },
+      dessert: { bar: 'bg-[#ec4899]', iconBg: 'bg-[#fdf2f8] border-[#fbcfe8]', tagBg: 'bg-[#fdf2f8] text-[#be185d] border-[#fbcfe8]', catText: 'text-[#be185d]' },
       mart: { bar: 'bg-[#2a9d8f]', iconBg: 'bg-[#f0fdfa] border-[#99f6e4]', tagBg: 'bg-[#f0fdfa] text-[#0f766e] border-[#99f6e4]', catText: 'text-[#0f766e]' },
-      life: { bar: 'bg-[#8b5cf6]', iconBg: 'bg-[#f5f3ff] border-[#ddd6fe]', tagBg: 'bg-[#f5f3ff] text-[#6d28d9] border-[#ddd6fe]', catText: 'text-[#6d28d9]' },
+      tteok: { bar: 'bg-[#10b981]', iconBg: 'bg-[#ecfdf5] border-[#a7f3d0]', tagBg: 'bg-[#ecfdf5] text-[#047857] border-[#a7f3d0]', catText: 'text-[#047857]' },
+      bakery: { bar: 'bg-[#eab308]', iconBg: 'bg-[#fefce8] border-[#fef08a]', tagBg: 'bg-[#fefce8] text-[#a16207] border-[#fef08a]', catText: 'text-[#a16207]' },
+      beauty: { bar: 'bg-[#a855f7]', iconBg: 'bg-[#faf5ff] border-[#e9d5ff]', tagBg: 'bg-[#faf5ff] text-[#7e22ce] border-[#e9d5ff]', catText: 'text-[#7e22ce]' },
+      pharmacy: { bar: 'bg-[#ef4444]', iconBg: 'bg-[#fef2f2] border-[#fecaca]', tagBg: 'bg-[#fef2f2] text-[#b91c1c] border-[#fecaca]', catText: 'text-[#b91c1c]' },
+      life: { bar: 'bg-[#6366f1]', iconBg: 'bg-[#eef2ff] border-[#c7d2fe]', tagBg: 'bg-[#eef2ff] text-[#4338ca] border-[#c7d2fe]', catText: 'text-[#4338ca]' },
       edu: { bar: 'bg-[#3b82f6]', iconBg: 'bg-[#eff6ff] border-[#bfdbfe]', tagBg: 'bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]', catText: 'text-[#1d4ed8]' }
     };
+
+    // 기존 시트 데이터(통합 카테고리)를 세분화된 키로 자연스럽게 매핑해주는 보정 함수
+    function normalizeStoreCategory(store) {
+      const text = `${store.catLabel || ''} ${store.subTag || ''} ${store.name || ''}`;
+      if (store.catKey === 'pub') {
+        if (/치킨|통닭|닭강정/.test(text) && !/호프|포차|이자카야|주점|맥주|와인|바/.test(text)) {
+          return 'chicken';
+        }
+        return 'pub';
+      }
+      if (store.catKey === 'cafe') {
+        if (/디저트|케이크|마카롱|아이스크림|젤라또|와플|크로플|타르트|도넛/.test(text) && !/커피|카페|에스프레소/.test(text)) {
+          return 'dessert';
+        }
+        return 'cafe';
+      }
+      if (store.catKey === 'mart') {
+        if (/떡|방앗간/.test(text)) return 'tteok';
+        if (/빵|베이커리|제과|파리바게뜨|뚜레쥬르/.test(text)) return 'bakery';
+        return 'mart';
+      }
+      if (store.catKey === 'life') {
+        if (/약국/.test(text)) return 'pharmacy';
+        if (/뷰티|미용|헤어|네일|피부|에스테틱|왁싱|속눈썹/.test(text)) return 'beauty';
+        return 'life';
+      }
+      return CATEGORY_META.some(c => c.key === store.catKey) ? store.catKey : 'food';
+    }
 
     function getBusinessStatus(hoursStr) {
       const t = I18N[currentLang];
@@ -467,7 +565,16 @@
         const url = GOOGLE_API_URL ? GOOGLE_API_URL : './stores.json?v=' + new Date().getTime();
         const response = await fetch(url);
         if (!response.ok) throw new Error('데이터 로드 실패');
-        STORES_DATA = await response.json();
+        const rawData = await response.json();
+        STORES_DATA = rawData.map(s => {
+          const normKey = normalizeStoreCategory(s);
+          const meta = CATEGORY_META.find(c => c.key === normKey);
+          return {
+            ...s,
+            catKey: normKey,
+            icon: meta ? meta.icon : (s.icon || '🏛️')
+          };
+        });
         initUI();
         checkUrlStoreParam();
       } catch (err) {
@@ -542,14 +649,14 @@
       const t = I18N[currentLang];
       const total = STORES_DATA.length;
       const foodCount = STORES_DATA.filter(s => s.catKey === 'food').length;
-      const pubCount = STORES_DATA.filter(s => s.catKey === 'pub').length;
-      const cafeCount = STORES_DATA.filter(s => s.catKey === 'cafe').length;
+      const chickenPubCount = STORES_DATA.filter(s => s.catKey === 'chicken' || s.catKey === 'pub').length;
+      const cafeDessertCount = STORES_DATA.filter(s => s.catKey === 'cafe' || s.catKey === 'dessert').length;
 
       const items = [
         { label: t.summary[0], val: `${total}${t.unit.trim()}`, action: () => resetAllFilters() },
         { label: t.summary[1], val: `${foodCount}${t.unit.trim()}`, action: () => selectCategory('food') },
-        { label: t.summary[2], val: `${pubCount}${t.unit.trim()}`, action: () => selectCategory('pub') },
-        { label: t.summary[3], val: `${cafeCount}${t.unit.trim()}`, action: () => selectCategory('cafe') }
+        { label: t.summary[2], val: `${chickenPubCount}${t.unit.trim()}`, action: () => selectCategory('pub') },
+        { label: t.summary[3], val: `${cafeDessertCount}${t.unit.trim()}`, action: () => selectCategory('cafe') }
       ];
 
       document.getElementById('summaryChips').innerHTML = items.map((item, idx) => `
@@ -570,7 +677,7 @@
         const isActive = selectedCategory === cat.key;
         const label = t.cats[cat.key] || cat.key;
         return `
-          <button onclick="selectCategory('${cat.key}')" class="py-2.5 px-1 rounded-2xl border text-center transition flex flex-col items-center justify-center ${
+          <button onclick="selectCategory('${cat.key}')" class="py-2 px-1 rounded-2xl border text-center transition flex flex-col items-center justify-center ${
             isActive
               ? 'bg-gradient-to-b from-[#0066cc] to-[#004aad] text-white border-[#004aad] shadow-md shadow-sky-900/15'
               : 'bg-white text-slate-700 border-sky-100 hover:border-sky-300 shadow-2xs'
@@ -645,7 +752,7 @@
           if (meta && !meta.check(store)) return false;
         }
         if (keyword) {
-          const target = `${store.name} ${store.catLabel} ${store.subTag || ''} ${store.keywords || ''} ${store.addr} ${store.hours}`.toLowerCase();
+          const target = `${store.name} ${t.cats[store.catKey] || ''} ${store.catLabel} ${store.subTag || ''} ${store.keywords || ''} ${store.addr} ${store.hours}`.toLowerCase();
           if (!target.includes(keyword)) return false;
         }
         return true;
@@ -686,8 +793,8 @@
       listEl.innerHTML = filtered.map(store => {
         const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
         const catObjForIcon = CATEGORY_META.find(c => c.key === store.catKey);
-        const storeIcon = store.icon || (catObjForIcon ? catObjForIcon.icon : '🏛️');
-        const subTag = store.subTag || store.catLabel;
+        const storeIcon = catObjForIcon ? catObjForIcon.icon : (store.icon || '🏛️');
+        const subTag = store.subTag || t.cats[store.catKey] || store.catLabel;
         const localizedCatShort = (t.cats[store.catKey] || store.catLabel).split('·')[0].split(' ')[0];
         const status = getBusinessStatus(store.hours);
 
@@ -738,7 +845,7 @@
       const t = I18N[currentLang];
       const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
       const catObjForIcon = CATEGORY_META.find(c => c.key === store.catKey);
-      const storeIcon = store.icon || (catObjForIcon ? catObjForIcon.icon : '🏛️');
+      const storeIcon = catObjForIcon ? catObjForIcon.icon : (store.icon || '🏛️');
       const mapQuery = encodeURIComponent('충남 아산시 ' + store.addr + ' ' + store.name);
       const status = getBusinessStatus(store.hours);
 
@@ -755,7 +862,8 @@
             </div>
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${store.subTag || store.catLabel}</span>
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${t.cats[store.catKey] || store.catLabel}</span>
+                ${store.subTag ? `<span class="text-[11px] font-bold text-slate-600">${store.subTag}</span>` : ''}
                 ${status.label ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
               </div>
               <h2 class="text-xl font-black text-slate-900 mt-1">${store.name}</h2>
@@ -780,7 +888,6 @@
           <button onclick="shareStoreLink(${store.id}, '${store.name.replace(/'/g, "\\'")}')" class="bg-amber-50 hover:bg-amber-100 text-[#9a3412] text-xs font-bold py-2.5 rounded-full flex items-center justify-center gap-1.5 transition border border-amber-200/80"><span>🔗</span><span>${t.shareLink}</span></button>
         </div>
 
-        <!-- 상세 모달 하단: 비밀번호 재설정 & 사장님 수정 버튼 -->
         <div class="mt-4 pt-3 border-t border-sky-100 flex items-center justify-between gap-2 flex-wrap">
           <button onclick="openEditMode(${store.id}, true)" class="text-[11px] font-bold text-[#c2410c] hover:bg-orange-50 bg-orange-50/60 border border-orange-200 px-3 py-1.5 rounded-full transition">
             🔑 비밀번호 재설정
@@ -846,7 +953,7 @@
       const newPinConfirm = document.getElementById('reset_new_pin_confirm').value.trim();
 
       if (!verifyPhone || verifyPhone.replace(/[^0-9]/g, '').length < 4) {
-        alert("본인 확인용 휴대폰 번호를 입력해 주세요.");
+        alert("본인 확인용 사장님 휴대폰 번호를 입력해 주세요.");
         document.getElementById('reset_verify_phone').focus();
         return;
       }
@@ -887,13 +994,13 @@
         } else {
           alert("❌ " + data.message);
           btn.disabled = false;
-          btn.textContent = "휴대폰 번호 인증하고 재설정";
+          btn.textContent = "휴대폰 번호 인증하고 새 비밀번호로 재설정";
         }
       } catch (err) {
         console.error(err);
         alert("통신 오류가 발생했습니다. 다시 시도해 주세요.");
         btn.disabled = false;
-        btn.textContent = "휴대폰 번호 인증하고 재설정";
+        btn.textContent = "휴대폰 번호 인증하고 새 비밀번호로 재설정";
       }
     }
 
@@ -902,6 +1009,7 @@
       if (!store) return;
       const t = I18N.ko;
 
+      // 세분화된 12개 업종(전체보기 제외) 드롭다운 옵션 생성
       const categoryOptions = CATEGORY_META
         .filter(c => c.key !== 'all')
         .map(c => `<option value="${c.key}" ${store.catKey === c.key ? 'selected' : ''}>${c.icon} ${t.cats[c.key]}</option>`)
@@ -920,11 +1028,10 @@
 
         <form onsubmit="submitStoreEdit(event, ${store.id})" class="mt-3 space-y-3 text-xs">
           
-          <!-- 비밀번호 버튼 사용 가이드 -->
           <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 space-y-1.5 text-[11px] text-slate-700 leading-relaxed">
             <div class="font-black text-[#023e8a] mb-1">💡 비밀번호 버튼 사용 가이드</div>
             <div>• <strong class="text-[#0066cc]">[🔄 비밀번호 변경]:</strong> 현재 비밀번호를 알고 있으며, <strong>새로운 번호로 바꾸고 싶을 때</strong> 누르세요.</div>
-            <div>• <strong class="text-[#c2410c]">[🔑 비밀번호 재설정]:</strong> 기존 비밀번호를 <strong>기억하지 못할 때</strong>, 등록된 휴대폰 번호 인증으로 즉시 새로 지정할 수 있습니다.</div>
+            <div>• <strong class="text-[#c2410c]">[🔑 비밀번호 재설정]:</strong> 기존 비밀번호를 <strong>기억하지 못할 때</strong>, 등록된 사장님 휴대폰 번호 인증으로 즉시 새로 지정할 수 있습니다.</div>
           </div>
 
           <div class="bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3 space-y-2.5">
@@ -944,7 +1051,6 @@
 
             <input type="password" id="edit_pin" required placeholder="${isFirstSetup ? '사용하실 비밀번호 4자리 이상 입력' : '비밀번호 입력 (최초 등록 시 새 4자리 이상 입력)'}" class="w-full bg-white border border-[#fdba74] rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
 
-            <!-- 사장님 휴대폰 번호 등록칸 -->
             ${(!store.hasOwnerPhone) ? `
               <div class="bg-white/90 border border-[#fdba74] rounded-xl p-2.5 space-y-1">
                 <label class="block font-extrabold text-[#9a3412]">
@@ -955,7 +1061,6 @@
               </div>
             ` : ''}
 
-            <!-- 비밀번호 변경 박스 -->
             <div id="pinChangeFields" class="hidden pt-2 border-t border-[#fed7aa]/80 space-y-2">
               <div>
                 <label class="block font-bold text-[#023e8a] mb-1">🆕 변경할 새 비밀번호 (4자리 이상)</label>
@@ -968,7 +1073,6 @@
               <p class="text-[10px] text-[#0066cc]">※ 매장 정보 수정 없이 비밀번호만 변경하고 싶으시면 하단 저장 버튼을 바로 누르세요.</p>
             </div>
 
-            <!-- 비밀번호 분실 셀프 재설정 패널 (휴대폰 번호 전용) -->
             <div id="pinResetBox" class="${openResetDirectly ? '' : 'hidden'} bg-white border-2 border-[#fdba74] rounded-2xl p-3 space-y-2 shadow-xs">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-black text-[#9a3412]">🔓 휴대폰 번호 인증 후 비밀번호 즉시 재설정</span>
@@ -992,7 +1096,7 @@
               <input type="text" id="edit_name" value="${store.name || ''}" required class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">📂 업종 카테고리 (아이콘 연동)</label>
+              <label class="block font-bold text-slate-700 mb-1">📂 세부 업종 카테고리</label>
               <select id="edit_catKey" class="w-full bg-white border border-sky-200 rounded-xl px-2.5 py-2 font-medium outline-none focus:border-[#0077b6]">
                 ${categoryOptions}
               </select>
@@ -1118,12 +1222,12 @@
     }
 
     function openRandomPicker() {
-      const candidates = STORES_DATA.filter(s => s.catKey === 'food' || s.catKey === 'pub' || s.catKey === 'cafe');
+      const candidates = STORES_DATA.filter(s => ['food', 'chicken', 'pub', 'cafe', 'dessert', 'bakery'].includes(s.catKey));
       if (candidates.length === 0) return;
       const pick = candidates[Math.floor(Math.random() * candidates.length)];
       const style = CAT_STYLES[pick.catKey] || CAT_STYLES.food;
       const catObjForIcon = CATEGORY_META.find(c => c.key === pick.catKey);
-      const pickIcon = pick.icon || (catObjForIcon ? catObjForIcon.icon : '🧭');
+      const pickIcon = catObjForIcon ? catObjForIcon.icon : (pick.icon || '🧭');
       const status = getBusinessStatus(pick.hours);
 
       document.getElementById('infoModalContent').innerHTML = `
@@ -1134,7 +1238,7 @@
             <h3 class="text-xl font-black text-slate-900">${pick.name}</h3>
             ${status.label ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
           </div>
-          <span class="inline-block mt-1.5 text-xs font-extrabold px-3 py-0.5 rounded-full border ${style.tagBg}">${pick.subTag || pick.catLabel}</span>
+          <span class="inline-block mt-1.5 text-xs font-extrabold px-3 py-0.5 rounded-full border ${style.tagBg}">${pick.subTag || I18N.ko.cats[pick.catKey] || pick.catLabel}</span>
           <div class="mt-3 bg-[#f4f9fd] rounded-2xl p-3.5 text-xs text-slate-600 space-y-1 text-left border border-sky-100">
             <div>📍 <strong>위치:</strong> ${pick.addr}</div>
             <div>⏰ <strong>영업시간:</strong> ${pick.hours}</div>
@@ -1160,7 +1264,7 @@
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
             비행기 없는 유럽의 감성이 어우러진 충남 아산시 탕정면로 및 지중해마을 일대 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 가이드입니다.<br><br>
-            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 카테고리, 영업시간, 메뉴 안내 및 비밀번호를 직접 수정하실 수 있습니다.<br>
+            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 세부 카테고리, 영업시간, 메뉴 안내 및 비밀번호를 직접 수정하실 수 있습니다.<br>
             • 비밀번호를 잊으셨을 경우 수정 모드 내 <strong>[🔑 비밀번호 재설정]</strong> 버튼을 눌러 사장님 휴대폰 번호 인증 후 즉시 재설정하실 수 있습니다.
           </p>
 
