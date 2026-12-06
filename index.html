@@ -426,7 +426,8 @@
         if (text.includes('평일') && (dayIdx === 0 || dayIdx === 6)) {
           return { state: 'holiday', label: t.statusHoliday, badgeClass: 'bg-rose-50 text-rose-600 border-rose-200' };
         }
-        const holidayRegex = new RegExp(`(${todayChar}요일|${todayChar}(?=[,\\s·/]*휴무))\\s*휴무`); if (holidayRegex.test(text) \vert{}\vert{} new RegExp(`휴무[^)]*${todayChar}`).test(text)) {
+        const holidayRegex = new RegExp(`(${todayChar}요일|${todayChar}(?=[,\\s·/]*휴무))\\s*휴무`);
+        if (holidayRegex.test(text) || new RegExp(`휴무[^)]*${todayChar}`).test(text)) {
           return { state: 'holiday', label: t.statusHoliday, badgeClass: 'bg-rose-50 text-rose-600 border-rose-200' };
         }
       }
@@ -654,7 +655,7 @@
           if (meta && !meta.check(store)) return false;
         }
         if (keyword) {
-          const target = `${store.name}${store.catLabel} ${store.subTag \vert{}\vert{} ''}${store.keywords || ''} ${store.addr}${store.hours}`.toLowerCase();
+          const target = `${store.name} ${store.catLabel} ${store.subTag || ''} ${store.keywords || ''} ${store.addr} ${store.hours}`.toLowerCase();
           if (!target.includes(keyword)) return false;
         }
         return true;
@@ -712,12 +713,14 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-1">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <h3 class="text-[16px] font-black text-slate-900 truncate">${store.name}</h3>${status.label ? `<span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
+                    <h3 class="text-[16px] font-black text-slate-900 truncate">${store.name}</h3>
+                    ${status.label ? `<span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
                   </div>
                   ${store.phone ? `<a href="tel:${store.phone}" onclick="event.stopPropagation()" class="shrink-0 w-7 h-7 rounded-full bg-sky-50 hover:bg-[#0077b6] text-[#0077b6] hover:text-white flex items-center justify-center text-xs transition border border-sky-200/70">📞</a>` : ''}
                 </div>
                 <div class="mt-1 flex items-center gap-1.5 flex-wrap">
-                  <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${subTag}</span>${store.isTrapalace ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-[#023e8a] border border-sky-200/60">${t.trapalaceBadge}</span>` : ''}
+                  <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${subTag}</span>
+                  ${store.isTrapalace ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-[#023e8a] border border-sky-200/60">${t.trapalaceBadge}</span>` : ''}
                 </div>
                 <div class="mt-2 flex items-center gap-2 text-[11px] text-slate-500">
                   <span class="truncate">📍 ${store.addr.replace('아산시 ', '')}</span>
@@ -728,7 +731,8 @@
             </div>
             <div class="mt-2.5 pt-2 border-t border-sky-50 flex items-center justify-between gap-1.5">
               <div class="flex items-center gap-1 flex-wrap">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${store.hasParking ? 'bg-sky-50 text-[#0066cc]' : 'bg-slate-100 text-slate-400'}">🅿️ ${store.parking}</span>${store.hasGroup ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">👥 ${store.group}</span>` : ''}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${store.hasParking ? 'bg-sky-50 text-[#0066cc]' : 'bg-slate-100 text-slate-400'}">🅿️ ${store.parking}</span>
+                ${store.hasGroup ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">👥 ${store.group}</span>` : ''}
                 ${store.hasRes ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">📅 ${store.res}</span>` : ''}
               </div>
               <span class="text-[10px] font-bold text-[#0077b6] shrink-0">${t.detailView}</span>
@@ -761,7 +765,8 @@
             </div>
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${store.subTag \vert{}\vert{} store.catLabel}</span>${status.label ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${style.tagBg}">${store.subTag || store.catLabel}</span>
+                ${status.label ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
               </div>
               <h2 class="text-xl font-black text-slate-900 mt-1">${store.name}</h2>
             </div>
@@ -798,7 +803,12 @@
     function shareStoreLink(id, name) {
       const t = I18N[currentLang];
       const shareUrl = `${window.location.origin}${window.location.pathname}?store=${id}`;
-      const shareTitle = `[탕정 지중해마을] ${name}`;  if (navigator.share) { navigator.share({ title: shareTitle, text: `${name} - 탕정팰리스골목형상가 상세 안내`,
+      const shareTitle = `[탕정 지중해마을] ${name}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: shareTitle,
+          text: `${name} - 탕정팰리스골목형상가 상세 안내`,
           url: shareUrl
         }).catch(() => {});
       } else {
@@ -827,7 +837,10 @@
     function buildAdminContactHtml(storeName = '') {
       const smsBody = encodeURIComponent(
         storeName
-          ? `[탕정상가] '${storeName}' 사장님입니다. 수정 비밀번호(PIN) 초기화를 요청드립니다.` : `[탕정상가] 매장 정보 수정 비밀번호(PIN) 초기화 또는 등록 문의드립니다.` ); const mailSubject = encodeURIComponent(`[탕정팰리스골목형상가] ${storeName ? storeName + ' ' : ''}비밀번호 초기화/관리자 문의`);
+          ? `[탕정상가] '${storeName}' 사장님입니다. 수정 비밀번호(PIN) 초기화를 요청드립니다.`
+          : `[탕정상가] 매장 정보 수정 비밀번호(PIN) 초기화 또는 등록 문의드립니다.`
+      );
+      const mailSubject = encodeURIComponent(`[탕정팰리스골목형상가] ${storeName ? storeName + ' ' : ''}비밀번호 초기화/관리자 문의`);
 
       return `
         <div class="mt-2 pt-2 border-t border-[#fed7aa]/80">
@@ -847,7 +860,8 @@
             }
           </div>
           <div class="mt-1 flex items-center justify-between text-[10px] text-slate-500">
-            <span>담당: ${ADMIN_CONTACT.name} (${ADMIN_CONTACT.phone})</span>${ADMIN_CONTACT.email ? `<a href="mailto:${ADMIN_CONTACT.email}?subject=${mailSubject}" class="underline text-[#0066cc] font-semibold">이메일 문의</a>` : ''}
+            <span>담당: ${ADMIN_CONTACT.name} (${ADMIN_CONTACT.phone})</span>
+            ${ADMIN_CONTACT.email ? `<a href="mailto:${ADMIN_CONTACT.email}?subject=${mailSubject}" class="underline text-[#0066cc] font-semibold">이메일 문의</a>` : ''}
           </div>
         </div>
       `;
@@ -860,11 +874,313 @@
 
       const categoryOptions = CATEGORY_META
         .filter(c => c.key !== 'all')
-        .map(c => `<option value="${c.key}" ${store.catKey === c.key ? 'selected' : ''}>${c.icon}${t.cats[c.key]}</option>`)
+        .map(c => `<option value="${c.key}" ${store.catKey === c.key ? 'selected' : ''}>${c.icon} ${t.cats[c.key]}</option>`)
         .join('');
 
       document.getElementById('detailModalContent').innerHTML = `
         <div class="flex items-center justify-between border-b border-sky-100 pb-3">
           <div>
             <span class="text-[11px] font-bold text-[#0077b6]">사장님 전용 수정 모드</span>
-            <h2 class="
+            <h2 class="text-lg font-black text-slate-900">${store.name}</h2>
+          </div>
+          <button onclick="openStoreDetail(${store.id})" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">취소</button>
+        </div>
+
+        <form onsubmit="submitStoreEdit(event, ${store.id})" class="mt-3 space-y-3 text-xs">
+          <div class="bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="font-extrabold text-[#9a3412]">🔐 현재 비밀번호 (PIN)</label>
+              <button type="button" id="togglePinChangeBtn" onclick="togglePinChangeBox()" class="text-[11px] font-bold text-[#0066cc] bg-white border border-sky-200 px-2.5 py-1 rounded-full hover:bg-sky-50 transition">
+                🔄 비밀번호 변경하기
+              </button>
+            </div>
+            <input type="password" id="edit_pin" required placeholder="현재 비밀번호 입력 (최초 등록 시 새 4자리 이상 입력)" class="w-full bg-white border border-[#fdba74] rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+            
+            <div id="pinChangeFields" class="hidden pt-2 border-t border-[#fed7aa]/80 space-y-2">
+              <div>
+                <label class="block font-bold text-[#023e8a] mb-1">🆕 변경할 새 비밀번호 (4자리 이상)</label>
+                <input type="password" id="edit_new_pin" placeholder="새 비밀번호 입력" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+              </div>
+              <div>
+                <label class="block font-bold text-[#023e8a] mb-1">✅ 새 비밀번호 다시 입력</label>
+                <input type="password" id="edit_new_pin_confirm" placeholder="새 비밀번호 한 번 더 입력" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+              </div>
+              <p class="text-[10px] text-[#0066cc]">※ 매장 정보 수정 없이 비밀번호만 변경하고 싶으시면 하단 저장 버튼을 바로 누르세요.</p>
+            </div>
+
+            <p class="text-[10px] text-[#c2410c]">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
+
+            <!-- 비밀번호 분실 시 관리자 즉시 문의 영역 -->
+            ${buildAdminContactHtml(store.name)}
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">🏪 상호명</label>
+              <input type="text" id="edit_name" value="${store.name || ''}" required class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">📂 업종 카테고리 (아이콘 연동)</label>
+              <select id="edit_catKey" class="w-full bg-white border border-sky-200 rounded-xl px-2.5 py-2 font-medium outline-none focus:border-[#0077b6]">
+                ${categoryOptions}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">🏷️ 한줄 소개 / 주요 메뉴</label>
+            <input type="text" id="edit_subTag" value="${store.subTag || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">⏰ 영업시간</label>
+            <input type="text" id="edit_hours" value="${store.hours || ''}" placeholder="예: 11:00 ~ 21:00 (일요일 휴무)" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">📞 전화번호</label>
+              <input type="text" id="edit_phone" value="${store.phone || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">🅿️ 주차 여부</label>
+              <input type="text" id="edit_parking" value="${store.parking || ''}" placeholder="예: 가능, 불가, 4대가능" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">👥 단체석</label>
+              <input type="text" id="edit_group" value="${store.group || ''}" placeholder="예: 가능, 60석, -" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">📅 예약 여부</label>
+              <input type="text" id="edit_res" value="${store.res || ''}" placeholder="예: 가능, 전화문의, -" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">📍 상세 주소</label>
+            <input type="text" id="edit_addr" value="${store.addr || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
+          </div>
+
+          <button type="submit" id="saveEditBtn" class="w-full bg-gradient-to-r from-[#0066cc] to-[#004aad] hover:opacity-95 text-white font-bold py-3.5 rounded-full shadow-md transition mt-2">
+            저장하고 즉시 반영하기
+          </button>
+        </form>
+      `;
+    }
+
+    async function submitStoreEdit(e, id) {
+      e.preventDefault();
+      if (!GOOGLE_API_URL) {
+        alert("구글 시트 API URL이 입력되지 않았습니다.\n코드 상단의 GOOGLE_API_URL 변수에 웹 앱 주소를 넣어주세요.");
+        return;
+      }
+
+      const currentPin = document.getElementById('edit_pin').value.trim();
+      const newPin = document.getElementById('edit_new_pin') ? document.getElementById('edit_new_pin').value.trim() : '';
+      const newPinConfirm = document.getElementById('edit_new_pin_confirm') ? document.getElementById('edit_new_pin_confirm').value.trim() : '';
+
+      if (newPin || newPinConfirm) {
+        if (newPin.length < 4) {
+          alert("❌ 변경할 새 비밀번호는 4자리 이상으로 입력해주세요.");
+          document.getElementById('edit_new_pin').focus();
+          return;
+        }
+        if (newPin !== newPinConfirm) {
+          alert("❌ 새 비밀번호와 새 비밀번호 확인이 일치하지 않습니다.");
+          document.getElementById('edit_new_pin_confirm').focus();
+          return;
+        }
+      }
+
+      const btn = document.getElementById('saveEditBtn');
+      btn.disabled = true;
+      btn.textContent = "저장 중입니다... 잠시만 기다려주세요";
+
+      const selectedCatKey = document.getElementById('edit_catKey').value;
+      const selectedCatObj = CATEGORY_META.find(c => c.key === selectedCatKey);
+
+      const payload = {
+        id: id,
+        pin: currentPin,
+        newPin: newPin,
+        name: document.getElementById('edit_name').value.trim(),
+        catKey: selectedCatKey,
+        catLabel: I18N.ko.cats[selectedCatKey] || '',
+        icon: selectedCatObj ? selectedCatObj.icon : '🏛️',
+        subTag: document.getElementById('edit_subTag').value.trim(),
+        hours: document.getElementById('edit_hours').value.trim(),
+        phone: document.getElementById('edit_phone').value.trim(),
+        parking: document.getElementById('edit_parking').value.trim(),
+        group: document.getElementById('edit_group').value.trim(),
+        res: document.getElementById('edit_res').value.trim(),
+        addr: document.getElementById('edit_addr').value.trim()
+      };
+
+      try {
+        const res = await fetch(GOOGLE_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          alert("✅ " + data.message);
+          await loadStoresData();
+          openStoreDetail(id);
+        } else {
+          alert("❌ " + data.message);
+          btn.disabled = false;
+          btn.textContent = "저장하고 즉시 반영하기";
+        }
+      } catch (err) {
+        console.error(err);
+        alert("통신 오류가 발생했습니다. 다시 시도해 주세요.");
+        btn.disabled = false;
+        btn.textContent = "저장하고 즉시 반영하기";
+      }
+    }
+
+    function copyAddress(addr) {
+      navigator.clipboard.writeText('충남 아산시 ' + addr).then(() => alert('주소가 복사되었습니다:\n충남 아산시 ' + addr));
+    }
+
+    function openRandomPicker() {
+      const candidates = STORES_DATA.filter(s => s.catKey === 'food' || s.catKey === 'pub' || s.catKey === 'cafe');
+      if (candidates.length === 0) return;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      const style = CAT_STYLES[pick.catKey] || CAT_STYLES.food;
+      const catObjForIcon = CATEGORY_META.find(c => c.key === pick.catKey);
+      const pickIcon = pick.icon || (catObjForIcon ? catObjForIcon.icon : '🧭');
+      const status = getBusinessStatus(pick.hours);
+
+      document.getElementById('infoModalContent').innerHTML = `
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-t-full rounded-b-2xl border ${style.iconBg} text-4xl mb-2 pt-1">${pickIcon}</div>
+          <div class="text-xs font-extrabold text-[#e07a5f]">오늘의 지중해마을 추천 매장!</div>
+          <div class="flex items-center justify-center gap-1.5 mt-1">
+            <h3 class="text-xl font-black text-slate-900">${pick.name}</h3>
+            ${status.label ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
+          </div>
+          <span class="inline-block mt-1.5 text-xs font-extrabold px-3 py-0.5 rounded-full border ${style.tagBg}">${pick.subTag || pick.catLabel}</span>
+          <div class="mt-3 bg-[#f4f9fd] rounded-2xl p-3.5 text-xs text-slate-600 space-y-1 text-left border border-sky-100">
+            <div>📍 <strong>위치:</strong> ${pick.addr}</div>
+            <div>⏰ <strong>영업시간:</strong> ${pick.hours}</div>
+            <div>👥 <strong>단체석:</strong> ${pick.group} / 🅿️ <strong>주차:</strong> ${pick.parking}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button onclick="openRandomPicker()" class="bg-sky-50 hover:bg-sky-100 text-[#023e8a] text-xs font-bold py-2.5 rounded-full border border-sky-200">🔄 다시 뽑기</button>
+            <button onclick="closeModal('infoModal'); openStoreDetail(${pick.id});" class="bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold py-2.5 rounded-full">상세정보 보기</button>
+          </div>
+          <button onclick="closeModal('infoModal')" class="mt-3 text-xs text-slate-400 hover:text-slate-600">닫기</button>
+        </div>
+      `;
+      openModal('infoModal');
+    }
+
+    // ★ 상가안내 모달: 신규 입점 신청 설문 링크 + 비밀번호 초기화/관리자 문의 포함 ★
+    function openInfoModal(type) {
+      let html = '';
+      if (type === 'notice') {
+        const smsResetBody = encodeURIComponent("[탕정상가] 매장 정보 수정 비밀번호(PIN) 초기화 문의드립니다. 상호명: ");
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-[#023e8a]">🏛️ 탕정 지중해마을 상가 안내</h3>
+            <button onclick="closeModal('infoModal')" class="w-7 h-7 rounded-full bg-sky-50 text-[#023e8a] font-bold flex items-center justify-center">✕</button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            이국적인 산토리니와 프로방스 감성이 어우러진 충남 아산시 탕정면로 및 지중해마을 일대 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 가이드입니다.<br><br>
+            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 카테고리, 영업시간, 메뉴 안내 및 비밀번호를 직접 수정하실 수 있습니다.
+          </p>
+
+          <!-- 1) 신규 입점 및 정보 등록 신청서 (구글 설문지 바로가기) -->
+          <div class="mt-4 bg-[#f0f9ff] border border-sky-200 rounded-2xl p-3.5">
+            <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#023e8a]">
+              <span>📝</span>
+              <span>신규 입점 및 미등록 상가 안내</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+              목록에 아직 등록되지 않은 신규 점포 사장님께서는 아래 신청서를 작성해 주시면 확인 후 디지털 가이드에 등록해 드립니다.
+            </p>
+            <a href="${NEW_STORE_FORM_URL}" target="_blank" rel="noopener noreferrer" class="mt-2.5 w-full bg-gradient-to-r from-[#0066cc] to-[#004aad] hover:opacity-95 text-white text-xs font-extrabold py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 shadow-xs transition">
+              <span>📋</span>
+              <span>신규 입점 · 정보 등록 신청서 작성하기</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- 2) 비밀번호 분실 및 상인회(관리자) 문의 -->
+          <div class="mt-3 bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3.5">
+            <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#9a3412]">
+              <span>🔐</span>
+              <span>비밀번호 분실 · 관리자 문의</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+              매장 정보 수정용 비밀번호(PIN)를 잊어버리셨거나 등록 관련 도움이 필요하시면 상인회 관리자에게 문의해 주세요.
+            </p>
+            <div class="grid ${ADMIN_CONTACT.kakaoUrl ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 mt-2.5">
+              <a href="tel:${ADMIN_CONTACT.phone}" class="bg-white hover:bg-orange-50 text-[#9a3412] border border-[#fdba74] text-[11px] font-extrabold py-2 rounded-full flex items-center justify-center gap-1 transition">
+                <span>📞</span><span>전화 문의</span>
+              </a>
+              <a href="sms:${ADMIN_CONTACT.phone}?body=${smsResetBody}" class="bg-white hover:bg-orange-50 text-[#9a3412] border border-[#fdba74] text-[11px] font-extrabold py-2 rounded-full flex items-center justify-center gap-1 transition">
+                <span>💬</span><span>문자 문의</span>
+              </a>
+              ${ADMIN_CONTACT.kakaoUrl
+                ? `<a href="${ADMIN_CONTACT.kakaoUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#FEE500] hover:brightness-95 text-[#191919] text-[11px] font-extrabold py-2 rounded-full flex items-center justify-center gap-1 transition">
+                    <span>💛</span><span>카톡 문의</span>
+                  </a>`
+                : ''
+              }
+            </div>
+            <div class="mt-2 text-[10px] text-slate-500 flex items-center justify-between">
+              <span>${ADMIN_CONTACT.name}</span>
+              <span>${ADMIN_CONTACT.phone}</span>
+            </div>
+          </div>
+        `;
+      } else if (type === 'map') {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-[#023e8a]">🗺️ 오시는 길 안내</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong>• 중심 구역:</strong> 충남 아산시 탕정면 탕정면로8번길 (지중해마을) 및 탕정면로 37 일대</p>
+            <a href="https://map.naver.com/v5/search/${encodeURIComponent('충남 아산시 탕정 지중해마을')}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#2a9d8f] text-white font-bold py-3 rounded-full mt-3 shadow-xs">네이버 지도로 지중해마을 보기</a>
+          </div>
+        `;
+      } else {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-[#023e8a]">🎁 골목형상점가 온누리 혜택</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p>• <strong>온누리상품권 가맹 혜택:</strong> 골목형상점가 지정에 따라 온누리상품권(지류·모바일·카드형) 사용 및 할인 혜택을 누리실 수 있습니다.</p>
+          </div>
+        `;
+      }
+      document.getElementById('infoModalContent').innerHTML = html;
+      openModal('infoModal');
+    }
+
+    function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      if (id === 'detailModal' && window.location.search.includes('store=') && window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    }
+    function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    loadStoresData();
+  </script>
+</body>
+</html>
