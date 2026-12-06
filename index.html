@@ -245,4 +245,411 @@
       const total = STORES_DATA.length;
       const foodPubCount = STORES_DATA.filter(s => s.catKey === 'food' || s.catKey === 'pub').length;
       const cafeMartCount = STORES_DATA.filter(s => s.catKey === 'cafe' || s.catKey === 'mart').length;
-      const groupCount = STORES_DATA.filter(s => s.hasGroup).
+      const groupCount = STORES_DATA.filter(s => s.hasGroup).length;
+
+      const items = [
+        { label: '전체 상가', val: `${total}곳`, action: () => resetAllFilters() },
+        { label: '식사·주점', val: `${foodPubCount}곳`, action: () => selectCategory('food') },
+        { label: '카페·마트', val: `${cafeMartCount}곳`, action: () => selectCategory('cafe') },
+        { label: '단체석완비', val: `${groupCount}곳`, action: () => { activeFacilities.clear(); activeFacilities.add('group'); renderFacilityFilters(); renderStores(); } }
+      ];
+
+      document.getElementById('summaryChips').innerHTML = items.map((item, idx) => `
+        <button onclick="summaryClick(${idx})" class="bg-slate-50 hover:bg-blue-50 border border-slate-200/80 rounded-xl py-2 px-1.5 text-center transition">
+          <div class="text-[10px] font-semibold text-slate-500">${item.label}</div>
+          <div class="text-xs font-black text-slate-900 mt-0.5">${item.val}</div>
+        </button>
+      `).join('');
+
+      window.summaryClick = idx => items[idx].action();
+    }
+
+    function renderCategoryGrid() {
+      const container = document.getElementById('categoryGrid');
+      container.innerHTML = CATEGORY_META.map(cat => {
+        const count = cat.key === 'all' ? STORES_DATA.length : STORES_DATA.filter(s => s.catKey === cat.key).length;
+        const isActive = selectedCategory === cat.key;
+        return `
+          <button onclick="selectCategory('${cat.key}')" class="py-2 px-1 rounded-xl border text-center transition flex flex-col items-center justify-center ${
+            isActive ? 'bg-[#0f172a] text-white border-[#0f172a] shadow-sm' : 'bg-white text-slate-700 border-slate-200/90 hover:bg-slate-50'
+          }">
+            <span class="text-base leading-none">${cat.icon}</span>
+            <span class="text-[11px] font-bold mt-1 tracking-tight truncate w-full">${cat.label}</span>
+            <span class="text-[10px] font-semibold ${isActive ? 'text-blue-300' : 'text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFacilityFilters() {
+      const container = document.getElementById('facilityFilters');
+      container.innerHTML = FACILITY_META.map(f => {
+        const count = STORES_DATA.filter(f.check).length;
+        const isActive = activeFacilities.has(f.key);
+        return `
+          <button onclick="toggleFacility('${f.key}')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition border ${
+            isActive ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+          }">
+            <span>${f.icon}</span>
+            <span>${f.label}</span>
+            <span class="${isActive ? 'text-blue-100' : 'text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(key) { selectedCategory = key; renderCategoryGrid(); renderStores(); }
+    function toggleFacility(key) {
+      if (activeFacilities.has(key)) activeFacilities.delete(key);
+      else activeFacilities.add(key);
+      renderFacilityFilters();
+      renderStores();
+    }
+
+    function handleSearch() {
+      const val = document.getElementById('searchInput').value.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', val.length === 0);
+      clearBtn.classList.toggle('flex', val.length > 0);
+      renderStores();
+    }
+
+    function clearSearch() { document.getElementById('searchInput').value = ''; handleSearch(); }
+
+    function resetAllFilters() {
+      selectedCategory = 'all';
+      activeFacilities.clear();
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'default';
+      handleSearch();
+      renderCategoryGrid();
+      renderFacilityFilters();
+      renderStores();
+    }
+
+    function renderStores() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = STORES_DATA.filter(store => {
+        if (selectedCategory !== 'all' && store.catKey !== selectedCategory) return false;
+        for (const fKey of activeFacilities) {
+          const meta = FACILITY_META.find(m => m.key === fKey);
+          if (meta && !meta.check(store)) return false;
+        }
+        if (keyword) {
+          const target = `${store.name} ${store.catLabel} ${store.subTag || ''} ${store.keywords || ''} ${store.addr} ${store.hours}`.toLowerCase();
+          if (!target.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+      else if (sortBy === 'group') filtered.sort((a, b) => (b.hasGroup ? 1 : 0) - (a.hasGroup ? 1 : 0) || a.id - b.id);
+      else filtered.sort((a, b) => a.id - b.id);
+
+      const catObj = CATEGORY_META.find(c => c.key === selectedCategory);
+      document.getElementById('listHeadingLabel').textContent = selectedCategory === 'all' ? '전체 매장' : catObj.label;
+      document.getElementById('filteredCount').textContent = filtered.length;
+
+      const hasFilter = selectedCategory !== 'all' || activeFacilities.size > 0 || keyword.length > 0;
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilter);
+
+      const listEl = document.getElementById('storeList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+            <div class="text-3xl mb-2">🔎</div>
+            <div class="text-sm font-bold text-slate-800">조건에 맞는 상가가 없습니다</div>
+            <button onclick="resetAllFilters()" class="mt-4 bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded-xl">전체 상가 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(store => {
+        const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
+        const storeIcon = store.icon || '🏪';
+        const subTag = store.subTag || store.catLabel;
+
+        return `
+        <article onclick="openStoreDetail(${store.id})" class="bg-white hover:border-blue-400 active:scale-[0.99] rounded-2xl border border-slate-200/90 shadow-xs transition cursor-pointer overflow-hidden flex">
+          <div class="w-1.5 shrink-0 ${style.bar}"></div>
+          <div class="p-3.5 flex-1 min-w-0">
+            <div class="flex items-start gap-3">
+              <div class="w-[52px] h-[52px] rounded-2xl border ${style.iconBg} flex flex-col items-center justify-center shrink-0">
+                <span class="text-2xl leading-none">${storeIcon}</span>
+                <span class="text-[9px] font-extrabold ${style.catText} mt-1 tracking-tighter">${store.catLabel.split('·')[0]}</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <h3 class="text-[16px] font-black text-slate-900 truncate">${store.name}</h3>
+                  ${store.phone ? `<a href="tel:${store.phone}" onclick="event.stopPropagation()" class="shrink-0 w-7 h-7 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center text-xs transition">📞</a>` : ''}
+                </div>
+                <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${style.tagBg}">${subTag}</span>
+                  ${store.isTrapalace ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">트라팰리스</span>' : ''}
+                </div>
+                <div class="mt-2 flex items-center gap-2 text-[11px] text-slate-500">
+                  <span class="truncate">📍 ${store.addr.replace('아산시 ', '')}</span>
+                  <span class="text-slate-300">|</span>
+                  <span class="shrink-0 font-semibold text-slate-700">⏰ ${store.hours}</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${store.hasParking ? 'bg-sky-50 text-sky-700' : 'bg-slate-100 text-slate-400'}">🅿️ ${store.parking}</span>
+                ${store.hasGroup ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">👥 단체 ${store.group}</span>` : ''}
+                ${store.hasRes ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">📅 예약 ${store.res}</span>` : ''}
+              </div>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">상세보기 ›</span>
+            </div>
+          </div>
+        </article>
+      `}).join('');
+    }
+
+    function openStoreDetail(id) {
+      const store = STORES_DATA.find(s => s.id === id);
+      if (!store) return;
+      const t = I18N[currentLang];
+      const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
+      const mapQuery = encodeURIComponent('충남 아산시 ' + store.addr + ' ' + store.name);
+
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl border ${style.iconBg} flex items-center justify-center text-3xl shrink-0">
+              ${store.icon || '🏪'}
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${style.tagBg}">${store.subTag || store.catLabel}</span>
+              <h2 class="text-xl font-black text-slate-900 mt-1">${store.name}</h2>
+            </div>
+          </div>
+          <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <div class="mt-4 bg-slate-50 rounded-2xl p-4 space-y-3 text-xs border border-slate-100">
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">📍 ${t.addr}</span><span class="text-slate-900 font-bold text-right">${store.addr}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">⏰ ${t.hours}</span><span class="text-slate-900 font-bold text-right">${store.hours}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">🅿️ ${t.parking}</span><span class="text-slate-900 font-bold text-right">${store.parking}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">👥 ${t.group}</span><span class="text-slate-900 font-bold text-right">${store.group}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">📅 ${t.res}</span><span class="text-slate-900 font-bold text-right">${store.res}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500 font-medium shrink-0">📞 ${t.phone}</span><span class="text-blue-600 font-extrabold text-right">${store.phone || '-'}</span></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <a href="tel:${store.phone}" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1 transition"><span>📞</span><span>${t.call}</span></a>
+          <button onclick="copyAddress('${store.addr.replace(/'/g, "\\'")}')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1 transition"><span>📋</span><span>${t.copyAddr}</span></button>
+          <a href="https://map.naver.com/v5/search/${mapQuery}" target="_blank" rel="noopener noreferrer" class="bg-[#03c75a] hover:opacity-95 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1 transition"><span>🗺️</span><span>${t.naverMap}</span></a>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center">
+          <span class="text-[11px] text-slate-400">정보가 변경되었나요?</span>
+          <button onclick="openEditMode(${store.id})" class="text-xs font-bold text-slate-600 hover:text-blue-600 bg-slate-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg transition">
+            ✏️ 사장님 정보 직접 수정
+          </button>
+        </div>
+      `;
+      openModal('detailModal');
+    }
+
+    // 사장님 직접 수정 화면 오픈 (상호명 수정 필드 추가 완료)
+    function openEditMode(id) {
+      const store = STORES_DATA.find(s => s.id === id);
+      if (!store) return;
+
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold text-blue-600">사장님 전용 수정 모드</span>
+            <h2 class="text-lg font-black text-slate-900">${store.name}</h2>
+          </div>
+          <button onclick="openStoreDetail(${store.id})" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1.5 rounded-lg">취소</button>
+        </div>
+
+        <form onsubmit="submitStoreEdit(event, ${store.id})" class="mt-3 space-y-3 text-xs">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <label class="block font-extrabold text-amber-900 mb-1">🔐 비밀번호 (PIN) 설정 및 입력</label>
+            <input type="password" id="edit_pin" required placeholder="처음이시면 사용할 4자리 번호를 입력하세요" class="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-xs font-bold outline-none focus:border-blue-600" />
+            <p class="text-[10px] text-amber-700 mt-1">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
+          </div>
+
+          <!-- ★ 상호명 변경 필드 추가 ★ -->
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">🏪 상호명</label>
+            <input type="text" id="edit_name" value="${store.name || ''}" required class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">🏷️ 한줄 소개 / 주요 메뉴</label>
+            <input type="text" id="edit_subTag" value="${store.subTag || ''}" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">⏰ 영업시간</label>
+            <input type="text" id="edit_hours" value="${store.hours || ''}" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">📞 전화번호</label>
+              <input type="text" id="edit_phone" value="${store.phone || ''}" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">🅿️ 주차 여부</label>
+              <input type="text" id="edit_parking" value="${store.parking || ''}" placeholder="예: 가능, 불가, 4대가능" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">👥 단체석</label>
+              <input type="text" id="edit_group" value="${store.group || ''}" placeholder="예: 가능, 60석, -" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">📅 예약 여부</label>
+              <input type="text" id="edit_res" value="${store.res || ''}" placeholder="예: 가능, 전화문의, -" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">📍 상세 주소</label>
+            <input type="text" id="edit_addr" value="${store.addr || ''}" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+          </div>
+
+          <button type="submit" id="saveEditBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-md transition mt-2">
+            저장하고 즉시 반영하기
+          </button>
+        </form>
+      `;
+    }
+
+    async function submitStoreEdit(e, id) {
+      e.preventDefault();
+      if (!GOOGLE_API_URL) {
+        alert("구글 시트 API URL이 입력되지 않았습니다.\n코드 상단의 GOOGLE_API_URL 변수에 웹 앱 주소를 넣어주세요.");
+        return;
+      }
+
+      const btn = document.getElementById('saveEditBtn');
+      btn.disabled = true;
+      btn.textContent = "저장 중입니다... 잠시만 기다려주세요";
+
+      const payload = {
+        id: id,
+        pin: document.getElementById('edit_pin').value.trim(),
+        name: document.getElementById('edit_name').value.trim(),
+        subTag: document.getElementById('edit_subTag').value.trim(),
+        hours: document.getElementById('edit_hours').value.trim(),
+        phone: document.getElementById('edit_phone').value.trim(),
+        parking: document.getElementById('edit_parking').value.trim(),
+        group: document.getElementById('edit_group').value.trim(),
+        res: document.getElementById('edit_res').value.trim(),
+        addr: document.getElementById('edit_addr').value.trim()
+      };
+
+      try {
+        const res = await fetch(GOOGLE_API_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          alert("✅ " + data.message);
+          await loadStoresData();
+          openStoreDetail(id);
+        } else {
+          alert("❌ " + data.message);
+          btn.disabled = false;
+          btn.textContent = "저장하고 즉시 반영하기";
+        }
+      } catch (err) {
+        console.error(err);
+        alert("통신 오류가 발생했습니다. 다시 시도해 주세요.");
+        btn.disabled = false;
+        btn.textContent = "저장하고 즉시 반영하기";
+      }
+    }
+
+    function copyAddress(addr) {
+      navigator.clipboard.writeText('충남 아산시 ' + addr).then(() => alert('주소가 복사되었습니다:\n충남 아산시 ' + addr));
+    }
+
+    function openRandomPicker() {
+      const candidates = STORES_DATA.filter(s => s.catKey === 'food' || s.catKey === 'pub' || s.catKey === 'cafe');
+      if (candidates.length === 0) return;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      const style = CAT_STYLES[pick.catKey] || CAT_STYLES.food;
+
+      document.getElementById('infoModalContent').innerHTML = `
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border ${style.iconBg} text-4xl mb-2">${pick.icon || '🎲'}</div>
+          <div class="text-xs font-bold text-amber-600">오늘의 추천 매장!</div>
+          <h3 class="text-xl font-black text-slate-900 mt-1">${pick.name}</h3>
+          <span class="inline-block mt-1.5 text-xs font-extrabold px-2.5 py-0.5 rounded-md border ${style.tagBg}">${pick.subTag || pick.catLabel}</span>
+          <div class="mt-3 bg-slate-50 rounded-xl p-3 text-xs text-slate-600 space-y-1 text-left">
+            <div>📍 <strong>위치:</strong> ${pick.addr}</div>
+            <div>⏰ <strong>영업시간:</strong> ${pick.hours}</div>
+            <div>👥 <strong>단체석:</strong> ${pick.group} / 🅿️ <strong>주차:</strong> ${pick.parking}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button onclick="openRandomPicker()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl">🔄 다시 뽑기</button>
+            <button onclick="closeModal('infoModal'); openStoreDetail(${pick.id});" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl">상세정보 보기</button>
+          </div>
+          <button onclick="closeModal('infoModal')" class="mt-2.5 text-xs text-slate-400 hover:text-slate-600">닫기</button>
+        </div>
+      `;
+      openModal('infoModal');
+    }
+
+    function openInfoModal(type) {
+      let html = '';
+      if (type === 'notice') {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">📢 탕정팰리스골목형상가 안내</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            충남 아산시 탕정면로 및 삼성트라팰리스 중심상가 일대에 위치한 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 디렉토리입니다.<br><br>
+            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 영업시간, 메뉴 안내 등을 직접 수정하실 수 있습니다.
+          </p>
+        `;
+      } else if (type === 'map') {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">🗺️ 오시는 길 안내</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong>• 중심 구역:</strong> 충남 아산시 탕정면로 37 (트라팰리스 중심상가) 및 탕정면로8번길 일대</p>
+            <a href="https://map.naver.com/v5/search/${encodeURIComponent('충남 아산시 탕정면로 37')}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#03c75a] text-white font-bold py-2.5 rounded-xl mt-3">네이버 지도로 전체 위치 보기</a>
+          </div>
+        `;
+      } else {
+        html = `
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">🎁 골목형상점가 온누리 혜택</h3>
+            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p>• <strong>온누리상품권 가맹 혜택:</strong> 골목형상점가 지정에 따라 온누리상품권(지류·모바일·카드형) 사용 및 할인 혜택을 누리실 수 있습니다.</p>
+          </div>
+        `;
+      }
+      document.getElementById('infoModalContent').innerHTML = html;
+      openModal('infoModal');
+    }
+
+    function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
+    function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
+    function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    loadStoresData();
+  </script>
+</body>
+</html>
