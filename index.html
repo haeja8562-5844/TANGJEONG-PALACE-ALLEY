@@ -158,7 +158,7 @@
 
   <script>
     // ★ 배포한 구글 Apps Script 웹 앱 URL을 넣어주세요 ★
-    const GOOGLE_API_URL = ""; 
+    const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbzxan9sxQf_qOnHbh60MoRr50PtQHbWC64JFBlvU6THpHdeb6aHxjhzwAs9vy1v_ORHbg/exec"; 
 
     let STORES_DATA = [];
     let currentLang = 'ko';
@@ -456,10 +456,16 @@
       openModal('detailModal');
     }
 
-    // 사장님 직접 수정 화면 오픈 (상호명 수정 필드 추가 완료)
+    // 사장님 직접 수정 화면 오픈 (상호명 + 카테고리 변경 필드 포함)
     function openEditMode(id) {
       const store = STORES_DATA.find(s => s.id === id);
       if (!store) return;
+
+      // 카테고리 선택 옵션 생성 ('all' 제외)
+      const categoryOptions = CATEGORY_META
+        .filter(c => c.key !== 'all')
+        .map(c => `<option value="${c.key}" ${store.catKey === c.key ? 'selected' : ''}>${c.icon} ${c.label}</option>`)
+        .join('');
 
       document.getElementById('detailModalContent').innerHTML = `
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -477,10 +483,17 @@
             <p class="text-[10px] text-amber-700 mt-1">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
           </div>
 
-          <!-- ★ 상호명 변경 필드 추가 ★ -->
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">🏪 상호명</label>
-            <input type="text" id="edit_name" value="${store.name || ''}" required class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">🏪 상호명</label>
+              <input type="text" id="edit_name" value="${store.name || ''}" required class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">📂 업종 카테고리</label>
+              <select id="edit_catKey" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-medium outline-none focus:border-blue-600">
+                ${categoryOptions}
+              </select>
+            </div>
           </div>
 
           <div>
@@ -538,10 +551,15 @@
       btn.disabled = true;
       btn.textContent = "저장 중입니다... 잠시만 기다려주세요";
 
+      const selectedCatKey = document.getElementById('edit_catKey').value;
+      const selectedCatObj = CATEGORY_META.find(c => c.key === selectedCatKey);
+
       const payload = {
         id: id,
         pin: document.getElementById('edit_pin').value.trim(),
         name: document.getElementById('edit_name').value.trim(),
+        catKey: selectedCatKey,
+        catLabel: selectedCatObj ? selectedCatObj.label : '',
         subTag: document.getElementById('edit_subTag').value.trim(),
         hours: document.getElementById('edit_hours').value.trim(),
         phone: document.getElementById('edit_phone').value.trim(),
@@ -616,7 +634,7 @@
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
             충남 아산시 탕정면로 및 삼성트라팰리스 중심상가 일대에 위치한 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 디렉토리입니다.<br><br>
-            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 영업시간, 메뉴 안내 등을 직접 수정하실 수 있습니다.
+            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 카테고리, 영업시간, 메뉴 안내 등을 직접 수정하실 수 있습니다.
           </p>
         `;
       } else if (type === 'map') {
