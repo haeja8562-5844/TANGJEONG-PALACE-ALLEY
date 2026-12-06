@@ -202,16 +202,10 @@
 
   <script>
     // =========================================================================
-    // ★ [운영 설정] 아래 3가지 정보만 실제 주소/연락처로 맞춰주세요 ★
+    // ★ 운영 설정 URL
     // =========================================================================
-    const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbxUWupNcF4X_8ydWb8YME1XX2RGzdzL3ssGpV-lOmSRlDdzx3KSU4D_1MR0NK37jhDPmA/exec"; // 1) 배포한 구글 Apps Script 웹 앱 URL
-    const NEW_STORE_FORM_URL = "https://docs.google.com/forms/d/1tA9b-7LUq5FD1_XOU1v0ghxp-sNnxhWqYLNH_mp7eP8/viewform"; // 2) 신규 입점 신청 구글 설문지 주소
-    const ADMIN_CONTACT = {
-      name: "탕정팰리스골목형상가 상인회(관리자)",
-      phone: "010-0000-0000",   // ← 실제 관리자 연락처(휴대폰/사무실)를 입력해 주세요
-      kakaoUrl: "",             // ← 카카오톡 오픈채팅 링크가 있으면 입력하세요 (없으면 비워두시면 전화/문자 버튼만 표시됩니다)
-      email: "haeja8562@gmail.com"
-    };
+    const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbztQ4fjnlybSCAtZ7R5ti-6fqv_UzgJlaGrQ5uX_G9yu1v9yeHbrkEQUEK8G5QfEc5mbA/exec";
+    const NEW_STORE_FORM_URL = "https://docs.google.com/forms/d/1tA9b-7LUq5FD1_XOU1v0ghxp-sNnxhWqYLNH_mp7eP8/viewform";
     // =========================================================================
 
     let STORES_DATA = [];
@@ -222,7 +216,7 @@
     const I18N = {
       ko: {
         headerLoc: '충남 아산 탕정 지중해마을 일대',
-        tagline: '산토리니 · 프로방스 · 파르테논 거리',
+        tagline: '비행기 없는 유럽 · 도심 속 유럽 산책 · 세 가지 유럽의 만남',
         title: '탕정팰리스골목형상가',
         heroBadgePrefix: '총 ',
         heroBadgeSuffix: '개 입점 상가 한눈에 보기',
@@ -486,7 +480,7 @@
           <div class="bg-white rounded-3xl p-8 text-center border border-red-100">
             <div class="text-3xl mb-2">⚠️</div>
             <div class="text-sm font-bold text-slate-800">상가 데이터를 불러오지 못했습니다.</div>
-            <div class="text-xs text-slate-500 mt-1">구글 시트 연동 URL 또는 stores.json 파일을 확인해 주세요.</div>
+            <div class="text-xs text-slate-500 mt-1">구글 시트 연동 URL 또는 네트워크 상태를 확인해 주세요.</div>
           </div>
         `;
       }
@@ -820,51 +814,90 @@
 
     function togglePinChangeBox() {
       const box = document.getElementById('pinChangeFields');
+      const resetBox = document.getElementById('pinResetBox');
       const btn = document.getElementById('togglePinChangeBtn');
       const isHidden = box.classList.contains('hidden');
       if (isHidden) {
+        if (resetBox) resetBox.classList.add('hidden');
         box.classList.remove('hidden');
-        btn.textContent = '비밀번호 변경 취소 ✕';
+        btn.textContent = '변경 취소 ✕';
       } else {
         box.classList.add('hidden');
         document.getElementById('edit_new_pin').value = '';
         document.getElementById('edit_new_pin_confirm').value = '';
-        btn.textContent = '🔄 비밀번호 변경하기';
+        btn.textContent = '🔄 비밀번호 변경';
       }
     }
 
-    // ★ 관리자 문의하기 안내 html 생성 헬퍼 (문자 메시지 시 가게명 자동 입력 지원) ★
-    function buildAdminContactHtml(storeName = '') {
-      const smsBody = encodeURIComponent(
-        storeName
-          ? `[탕정상가] '${storeName}' 사장님입니다. 수정 비밀번호(PIN) 초기화를 요청드립니다.`
-          : `[탕정상가] 매장 정보 수정 비밀번호(PIN) 초기화 또는 등록 문의드립니다.`
-      );
-      const mailSubject = encodeURIComponent(`[탕정팰리스골목형상가] ${storeName ? storeName + ' ' : ''}비밀번호 초기화/관리자 문의`);
+    function togglePinResetBox() {
+      const resetBox = document.getElementById('pinResetBox');
+      const changeBox = document.getElementById('pinChangeFields');
+      const isHidden = resetBox.classList.contains('hidden');
+      if (isHidden) {
+        if (changeBox) changeBox.classList.add('hidden');
+        resetBox.classList.remove('hidden');
+      } else {
+        resetBox.classList.add('hidden');
+      }
+    }
 
-      return `
-        <div class="mt-2 pt-2 border-t border-[#fed7aa]/80">
-          <div class="text-[10px] font-bold text-[#9a3412] mb-1.5">🔑 비밀번호를 잊으셨나요? 관리자에게 바로 초기화 요청하기:</div>
-          <div class="grid ${ADMIN_CONTACT.kakaoUrl ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5">
-            <a href="tel:${ADMIN_CONTACT.phone}" class="bg-white hover:bg-orange-50 text-[#9a3412] border border-[#fdba74] text-[10px] font-extrabold py-1.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
-              <span>📞</span><span>전화 문의</span>
-            </a>
-            <a href="sms:${ADMIN_CONTACT.phone}?body=${smsBody}" class="bg-white hover:bg-orange-50 text-[#9a3412] border border-[#fdba74] text-[10px] font-extrabold py-1.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
-              <span>💬</span><span>문자 초기화요청</span>
-            </a>
-            ${ADMIN_CONTACT.kakaoUrl
-              ? `<a href="${ADMIN_CONTACT.kakaoUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#FEE500] hover:brightness-95 text-[#191919] text-[10px] font-extrabold py-1.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
-                  <span>💛</span><span>카톡 문의</span>
-                </a>`
-              : ''
-            }
-          </div>
-          <div class="mt-1 flex items-center justify-between text-[10px] text-slate-500">
-            <span>담당: ${ADMIN_CONTACT.name} (${ADMIN_CONTACT.phone})</span>
-            ${ADMIN_CONTACT.email ? `<a href="mailto:${ADMIN_CONTACT.email}?subject=${mailSubject}" class="underline text-[#0066cc] font-semibold">이메일 문의</a>` : ''}
-          </div>
-        </div>
-      `;
+    // ★ 셀프 본인인증 기반 비밀번호 즉시 재설정 실행 ★
+    async function submitSelfPinReset(id) {
+      const verifyPhone = document.getElementById('reset_verify_phone').value.trim();
+      const newPin = document.getElementById('reset_new_pin').value.trim();
+      const newPinConfirm = document.getElementById('reset_new_pin_confirm').value.trim();
+
+      if (!verifyPhone || verifyPhone.replace(/[^0-9]/g, '').length < 4) {
+        alert("본인 확인용 연락처(휴대폰 번호 전체 또는 뒷자리 4자리)를 입력해 주세요.");
+        document.getElementById('reset_verify_phone').focus();
+        return;
+      }
+      if (newPin.length < 4) {
+        alert("새 비밀번호는 4자리 이상으로 입력해 주세요.");
+        document.getElementById('reset_new_pin').focus();
+        return;
+      }
+      if (newPin !== newPinConfirm) {
+        alert("새 비밀번호와 비밀번호 확인이 일치하지 않습니다.");
+        document.getElementById('reset_new_pin_confirm').focus();
+        return;
+      }
+
+      const btn = document.getElementById('selfResetBtn');
+      btn.disabled = true;
+      btn.textContent = "본인 확인 및 재설정 중...";
+
+      try {
+        const res = await fetch(GOOGLE_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: "resetPin",
+            id: id,
+            verifyPhone: verifyPhone,
+            newPin: newPin
+          })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          alert("✅ " + data.message);
+          await loadStoresData();
+          openEditMode(id);
+          // 방금 재설정한 새 비밀번호를 입력칸에 자동 채워 바로 수정 가능하게 지원
+          const pinInput = document.getElementById('edit_pin');
+          if (pinInput) pinInput.value = newPin;
+        } else {
+          alert("❌ " + data.message);
+          btn.disabled = false;
+          btn.textContent = "인증하고 새 비밀번호로 재설정";
+        }
+      } catch (err) {
+        console.error(err);
+        alert("통신 오류가 발생했습니다. 다시 시도해 주세요.");
+        btn.disabled = false;
+        btn.textContent = "인증하고 새 비밀번호로 재설정";
+      }
     }
 
     function openEditMode(id) {
@@ -877,6 +910,8 @@
         .map(c => `<option value="${c.key}" ${store.catKey === c.key ? 'selected' : ''}>${c.icon} ${t.cats[c.key]}</option>`)
         .join('');
 
+      const isFirstSetup = !store.hasPin;
+
       document.getElementById('detailModalContent').innerHTML = `
         <div class="flex items-center justify-between border-b border-sky-100 pb-3">
           <div>
@@ -887,15 +922,32 @@
         </div>
 
         <form onsubmit="submitStoreEdit(event, ${store.id})" class="mt-3 space-y-3 text-xs">
-          <div class="bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3 space-y-2">
+          <div class="bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <label class="font-extrabold text-[#9a3412]">🔐 현재 비밀번호 (PIN)</label>
-              <button type="button" id="togglePinChangeBtn" onclick="togglePinChangeBox()" class="text-[11px] font-bold text-[#0066cc] bg-white border border-sky-200 px-2.5 py-1 rounded-full hover:bg-sky-50 transition">
-                🔄 비밀번호 변경하기
-              </button>
+              <label class="font-extrabold text-[#9a3412]">
+                ${isFirstSetup ? '🔐 신규 비밀번호(PIN) 등록' : '🔐 현재 비밀번호 (PIN)'}
+              </label>
+              ${!isFirstSetup ? `
+                <button type="button" id="togglePinChangeBtn" onclick="togglePinChangeBox()" class="text-[11px] font-bold text-[#0066cc] bg-white border border-sky-200 px-2.5 py-1 rounded-full hover:bg-sky-50 transition">
+                  🔄 비밀번호 변경
+                </button>
+              ` : ''}
             </div>
-            <input type="password" id="edit_pin" required placeholder="현재 비밀번호 입력 (최초 등록 시 새 4자리 이상 입력)" class="w-full bg-white border border-[#fdba74] rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
-            
+
+            <input type="password" id="edit_pin" required placeholder="${isFirstSetup ? '사용하실 비밀번호 4자리 이상 입력' : '등록된 비밀번호 입력'}" class="w-full bg-white border border-[#fdba74] rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+
+            <!-- 최초 등록이거나 아직 사장님 휴대폰이 미등록된 경우 본인인증용 휴대폰 등록칸 표시 -->
+            ${(!store.hasOwnerPhone) ? `
+              <div class="bg-white/90 border border-[#fdba74] rounded-xl p-2.5 space-y-1">
+                <label class="block font-extrabold text-[#9a3412]">
+                  📱 비밀번호 찾기용 사장님 휴대폰 번호 ${isFirstSetup ? '(필수)' : '(권장)'}
+                </label>
+                <input type="tel" id="edit_owner_phone" ${isFirstSetup ? 'required' : ''} placeholder="예: 010-1234-5678 (화면에 공개되지 않습니다)" class="w-full bg-[#fffaf5] border border-orange-200 rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none focus:border-[#0077b6]" />
+                <p class="text-[10px] text-slate-500">※ 추후 비밀번호 분실 시 관리자 도움 없이 본인 휴대폰 번호 인증으로 즉시 재설정할 수 있습니다.</p>
+              </div>
+            ` : ''}
+
+            <!-- 비밀번호 변경 박스 -->
             <div id="pinChangeFields" class="hidden pt-2 border-t border-[#fed7aa]/80 space-y-2">
               <div>
                 <label class="block font-bold text-[#023e8a] mb-1">🆕 변경할 새 비밀번호 (4자리 이상)</label>
@@ -908,10 +960,34 @@
               <p class="text-[10px] text-[#0066cc]">※ 매장 정보 수정 없이 비밀번호만 변경하고 싶으시면 하단 저장 버튼을 바로 누르세요.</p>
             </div>
 
-            <p class="text-[10px] text-[#c2410c]">※ 최초 수정 시 입력한 번호가 해당 가게의 고유 비밀번호로 등록됩니다.</p>
+            <!-- 비밀번호 분실 시 셀프 찾기/재설정 토글 및 패널 -->
+            ${!isFirstSetup ? `
+              <div class="pt-1 flex items-center justify-between">
+                <button type="button" onclick="togglePinResetBox()" class="text-[11px] font-extrabold text-[#c2410c] underline hover:text-[#9a3412]">
+                  🔑 비밀번호를 잊으셨나요? (휴대폰 인증 재설정)
+                </button>
+              </div>
 
-            <!-- 비밀번호 분실 시 관리자 즉시 문의 영역 -->
-            ${buildAdminContactHtml(store.name)}
+              <div id="pinResetBox" class="hidden bg-white border-2 border-[#fdba74] rounded-2xl p-3 space-y-2 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-black text-[#9a3412]">🔓 본인 인증 후 비밀번호 즉시 재설정</span>
+                  <button type="button" onclick="togglePinResetBox()" class="text-[11px] font-bold text-slate-400">닫기 ✕</button>
+                </div>
+                <p class="text-[10px] text-slate-600 leading-relaxed">
+                  ${store.hasOwnerPhone
+                    ? '등록하신 <strong>사장님 휴대폰 번호 전체(또는 뒷자리 4자리)</strong>를 입력하시면 즉시 새 비밀번호로 변경할 수 있습니다.'
+                    : '등록된 <strong>매장 전화번호 전체(또는 뒷자리 4자리)</strong>를 입력하시면 즉시 새 비밀번호로 변경할 수 있습니다.'}
+                </p>
+                <input type="tel" id="reset_verify_phone" placeholder="${store.hasOwnerPhone ? '사장님 휴대폰 번호 또는 뒷자리 4자리' : '매장 전화번호 또는 뒷자리 4자리'}" class="w-full bg-[#fffaf5] border border-orange-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+                <input type="password" id="reset_new_pin" placeholder="새로 사용할 비밀번호 (4자리 이상)" class="w-full bg-slate-50 border border-sky-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+                <input type="password" id="reset_new_pin_confirm" placeholder="새 비밀번호 다시 입력" class="w-full bg-slate-50 border border-sky-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-[#0077b6]" />
+                <button type="button" id="selfResetBtn" onclick="submitSelfPinReset(${store.id})" class="w-full bg-[#e07a5f] hover:bg-[#d0694e] text-white text-xs font-extrabold py-2.5 rounded-full shadow-xs transition">
+                  인증하고 새 비밀번호로 재설정
+                </button>
+              </div>
+            ` : `
+              <p class="text-[10px] text-[#c2410c]">※ 최초 저장 시 입력한 비밀번호와 휴대폰 번호가 해당 가게의 인증 정보로 등록됩니다.</p>
+            `}
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -939,7 +1015,7 @@
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">📞 전화번호</label>
+              <label class="block font-bold text-slate-700 mb-1">📞 매장 전화번호</label>
               <input type="text" id="edit_phone" value="${store.phone || ''}" class="w-full border border-sky-200 rounded-xl px-3 py-2 font-medium outline-none focus:border-[#0077b6]" />
             </div>
             <div>
@@ -973,14 +1049,10 @@
 
     async function submitStoreEdit(e, id) {
       e.preventDefault();
-      if (!GOOGLE_API_URL) {
-        alert("구글 시트 API URL이 입력되지 않았습니다.\n코드 상단의 GOOGLE_API_URL 변수에 웹 앱 주소를 넣어주세요.");
-        return;
-      }
-
       const currentPin = document.getElementById('edit_pin').value.trim();
       const newPin = document.getElementById('edit_new_pin') ? document.getElementById('edit_new_pin').value.trim() : '';
       const newPinConfirm = document.getElementById('edit_new_pin_confirm') ? document.getElementById('edit_new_pin_confirm').value.trim() : '';
+      const ownerPhone = document.getElementById('edit_owner_phone') ? document.getElementById('edit_owner_phone').value.trim() : '';
 
       if (newPin || newPinConfirm) {
         if (newPin.length < 4) {
@@ -992,195 +1064,3 @@
           alert("❌ 새 비밀번호와 새 비밀번호 확인이 일치하지 않습니다.");
           document.getElementById('edit_new_pin_confirm').focus();
           return;
-        }
-      }
-
-      const btn = document.getElementById('saveEditBtn');
-      btn.disabled = true;
-      btn.textContent = "저장 중입니다... 잠시만 기다려주세요";
-
-      const selectedCatKey = document.getElementById('edit_catKey').value;
-      const selectedCatObj = CATEGORY_META.find(c => c.key === selectedCatKey);
-
-      const payload = {
-        id: id,
-        pin: currentPin,
-        newPin: newPin,
-        name: document.getElementById('edit_name').value.trim(),
-        catKey: selectedCatKey,
-        catLabel: I18N.ko.cats[selectedCatKey] || '',
-        icon: selectedCatObj ? selectedCatObj.icon : '🏛️',
-        subTag: document.getElementById('edit_subTag').value.trim(),
-        hours: document.getElementById('edit_hours').value.trim(),
-        phone: document.getElementById('edit_phone').value.trim(),
-        parking: document.getElementById('edit_parking').value.trim(),
-        group: document.getElementById('edit_group').value.trim(),
-        res: document.getElementById('edit_res').value.trim(),
-        addr: document.getElementById('edit_addr').value.trim()
-      };
-
-      try {
-        const res = await fetch(GOOGLE_API_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8',
-          },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-
-        if (data.success) {
-          alert("✅ " + data.message);
-          await loadStoresData();
-          openStoreDetail(id);
-        } else {
-          alert("❌ " + data.message);
-          btn.disabled = false;
-          btn.textContent = "저장하고 즉시 반영하기";
-        }
-      } catch (err) {
-        console.error(err);
-        alert("통신 오류가 발생했습니다. 다시 시도해 주세요.");
-        btn.disabled = false;
-        btn.textContent = "저장하고 즉시 반영하기";
-      }
-    }
-
-    function copyAddress(addr) {
-      navigator.clipboard.writeText('충남 아산시 ' + addr).then(() => alert('주소가 복사되었습니다:\n충남 아산시 ' + addr));
-    }
-
-    function openRandomPicker() {
-      const candidates = STORES_DATA.filter(s => s.catKey === 'food' || s.catKey === 'pub' || s.catKey === 'cafe');
-      if (candidates.length === 0) return;
-      const pick = candidates[Math.floor(Math.random() * candidates.length)];
-      const style = CAT_STYLES[pick.catKey] || CAT_STYLES.food;
-      const catObjForIcon = CATEGORY_META.find(c => c.key === pick.catKey);
-      const pickIcon = pick.icon || (catObjForIcon ? catObjForIcon.icon : '🧭');
-      const status = getBusinessStatus(pick.hours);
-
-      document.getElementById('infoModalContent').innerHTML = `
-        <div class="text-center">
-          <div class="inline-flex items-center justify-center w-16 h-16 rounded-t-full rounded-b-2xl border ${style.iconBg} text-4xl mb-2 pt-1">${pickIcon}</div>
-          <div class="text-xs font-extrabold text-[#e07a5f]">오늘의 지중해마을 추천 매장!</div>
-          <div class="flex items-center justify-center gap-1.5 mt-1">
-            <h3 class="text-xl font-black text-slate-900">${pick.name}</h3>
-            ${status.label ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>` : ''}
-          </div>
-          <span class="inline-block mt-1.5 text-xs font-extrabold px-3 py-0.5 rounded-full border ${style.tagBg}">${pick.subTag || pick.catLabel}</span>
-          <div class="mt-3 bg-[#f4f9fd] rounded-2xl p-3.5 text-xs text-slate-600 space-y-1 text-left border border-sky-100">
-            <div>📍 <strong>위치:</strong> ${pick.addr}</div>
-            <div>⏰ <strong>영업시간:</strong> ${pick.hours}</div>
-            <div>👥 <strong>단체석:</strong> ${pick.group} / 🅿️ <strong>주차:</strong> ${pick.parking}</div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 mt-4">
-            <button onclick="openRandomPicker()" class="bg-sky-50 hover:bg-sky-100 text-[#023e8a] text-xs font-bold py-2.5 rounded-full border border-sky-200">🔄 다시 뽑기</button>
-            <button onclick="closeModal('infoModal'); openStoreDetail(${pick.id});" class="bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold py-2.5 rounded-full">상세정보 보기</button>
-          </div>
-          <button onclick="closeModal('infoModal')" class="mt-3 text-xs text-slate-400 hover:text-slate-600">닫기</button>
-        </div>
-      `;
-      openModal('infoModal');
-    }
-
-    // ★ 상가안내 모달: 신규 입점 신청 설문 링크 + 비밀번호 초기화/관리자 문의 포함 ★
-    function openInfoModal(type) {
-      let html = '';
-      if (type === 'notice') {
-        const smsResetBody = encodeURIComponent("[탕정상가] 매장 정보 수정 비밀번호(PIN) 초기화 문의드립니다. 상호명: ");
-        html = `
-          <div class="flex justify-between items-center mb-3">
-            <h3 class="text-base font-extrabold text-[#023e8a]">🏛️ 탕정 지중해마을 상가 안내</h3>
-            <button onclick="closeModal('infoModal')" class="w-7 h-7 rounded-full bg-sky-50 text-[#023e8a] font-bold flex items-center justify-center">✕</button>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            이국적인 산토리니와 프로방스 감성이 어우러진 충남 아산시 탕정면로 및 지중해마을 일대 <strong>총 ${STORES_DATA.length}개 입점 상가</strong>의 공식 가이드입니다.<br><br>
-            • 각 매장을 클릭한 후 하단의 <strong>[사장님 정보 직접 수정]</strong> 버튼을 통해 상호명, 카테고리, 영업시간, 메뉴 안내 및 비밀번호를 직접 수정하실 수 있습니다.
-          </p>
-
-          <!-- 1) 신규 입점 및 정보 등록 신청서 (구글 설문지 바로가기) -->
-          <div class="mt-4 bg-[#f0f9ff] border border-sky-200 rounded-2xl p-3.5">
-            <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#023e8a]">
-              <span>📝</span>
-              <span>신규 입점 및 미등록 상가 안내</span>
-            </div>
-            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
-              목록에 아직 등록되지 않은 신규 점포 사장님께서는 아래 신청서를 작성해 주시면 확인 후 디지털 가이드에 등록해 드립니다.
-            </p>
-            <a href="${NEW_STORE_FORM_URL}" target="_blank" rel="noopener noreferrer" class="mt-2.5 w-full bg-gradient-to-r from-[#0066cc] to-[#004aad] hover:opacity-95 text-white text-xs font-extrabold py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 shadow-xs transition">
-              <span>📋</span>
-              <span>신규 입점 · 정보 등록 신청서 작성하기</span>
-              <span>↗</span>
-            </a>
-          </div>
-
-          <!-- 2) 비밀번호 분실 및 상인회(관리자) 문의 -->
-          <div class="mt-3 bg-[#fff8f3] border border-[#fed7aa] rounded-2xl p-3.5">
-            <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#9a3412]">
-              <span>🔐</span>
-              <span>비밀번호 분실 · 관리자 문의</span>
-            </div>
-            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
-              매장 정보 수정용 비밀번호(PIN)를 잊어버리셨거나 등록 관련 도움이 필요하시면 상인회 관리자에게 문의해 주세요.
-            </p>
-            <div class="grid ${ADMIN_CONTACT.kakaoUrl ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 mt-2.5">
-              <a href="tel:${ADMIN_CONTACT.phone}" class="bg-white hover:bg-orange-50 text-[#9a3412] border border-[#fdba74] text-[11px] font-extrabold py-2 rounded-full flex items-center justify-center gap-1 transition">
-                <span>📞</span><span>전화 문의</span>
-              </a>
-              <a href="sms:${ADMIN_CONTACT.phone}?body=${smsResetBody}" class="bg-white hover:bg-orange-50 text-[#9a3412] border border-[#fdba74] text-[11px] font-extrabold py-2 rounded-full flex items-center justify-center gap-1 transition">
-                <span>💬</span><span>문자 문의</span>
-              </a>
-              ${ADMIN_CONTACT.kakaoUrl
-                ? `<a href="${ADMIN_CONTACT.kakaoUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#FEE500] hover:brightness-95 text-[#191919] text-[11px] font-extrabold py-2 rounded-full flex items-center justify-center gap-1 transition">
-                    <span>💛</span><span>카톡 문의</span>
-                  </a>`
-                : ''
-              }
-            </div>
-            <div class="mt-2 text-[10px] text-slate-500 flex items-center justify-between">
-              <span>${ADMIN_CONTACT.name}</span>
-              <span>${ADMIN_CONTACT.phone}</span>
-            </div>
-          </div>
-        `;
-      } else if (type === 'map') {
-        html = `
-          <div class="flex justify-between items-center mb-3">
-            <h3 class="text-base font-extrabold text-[#023e8a]">🗺️ 오시는 길 안내</h3>
-            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
-          </div>
-          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
-            <p><strong>• 중심 구역:</strong> 충남 아산시 탕정면 탕정면로8번길 (지중해마을) 및 탕정면로 37 일대</p>
-            <a href="https://map.naver.com/v5/search/${encodeURIComponent('충남 아산시 탕정 지중해마을')}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#2a9d8f] text-white font-bold py-3 rounded-full mt-3 shadow-xs">네이버 지도로 지중해마을 보기</a>
-          </div>
-        `;
-      } else {
-        html = `
-          <div class="flex justify-between items-center mb-3">
-            <h3 class="text-base font-extrabold text-[#023e8a]">🎁 골목형상점가 온누리 혜택</h3>
-            <button onclick="closeModal('infoModal')" class="text-slate-400 font-bold">✕</button>
-          </div>
-          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
-            <p>• <strong>온누리상품권 가맹 혜택:</strong> 골목형상점가 지정에 따라 온누리상품권(지류·모바일·카드형) 사용 및 할인 혜택을 누리실 수 있습니다.</p>
-          </div>
-        `;
-      }
-      document.getElementById('infoModalContent').innerHTML = html;
-      openModal('infoModal');
-    }
-
-    function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-      if (id === 'detailModal' && window.location.search.includes('store=') && window.history && window.history.replaceState) {
-        window.history.replaceState({}, '', window.location.pathname);
-      }
-    }
-    function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
-
-    loadStoresData();
-  </script>
-</body>
-</html>
