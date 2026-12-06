@@ -560,6 +560,7 @@
         name: document.getElementById('edit_name').value.trim(),
         catKey: selectedCatKey,
         catLabel: selectedCatObj ? selectedCatObj.label : '',
+        icon: selectedCatObj ? selectedCatObj.icon : '🏪', // ★ 선택한 카테고리의 아이콘도 함께 전송!
         subTag: document.getElementById('edit_subTag').value.trim(),
         hours: document.getElementById('edit_hours').value.trim(),
         phone: document.getElementById('edit_phone').value.trim(),
