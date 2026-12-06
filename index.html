@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>탕정팰리스골목형상가 | 지중해마을 상가 가이드</title>
 
-  <!-- 카카오톡 / SNS 공유용 오픈그래프(OG) 메타 태그 -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="탕정팰리스골목형상가" />
   <meta property="og:title" content="탕정팰리스골목형상가 | 지중해마을 상가 가이드" />
@@ -49,7 +48,6 @@
 <body class="min-h-screen flex justify-center">
   <div class="w-full max-w-[480px] bg-[#f4f9fd] min-h-screen shadow-2xl shadow-sky-900/10 relative pb-28">
     
-    <!-- 상단 다국어 안내 바 -->
     <header class="bg-[#023e8a] text-white px-4 pt-2.5 pb-3 sticky top-0 z-30 shadow-md border-b border-sky-400/20">
       <div class="flex items-center justify-between mb-1.5">
         <div class="flex items-center gap-1.5 text-[11px] text-sky-200 font-semibold">
@@ -74,7 +72,6 @@
       </div>
     </header>
 
-    <!-- 산토리니 돔 모티브 히어로 영역 -->
     <section class="santorini-header text-white px-4 pt-5 pb-8 relative overflow-hidden">
       <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
       <div class="absolute left-6 bottom-6 w-24 h-24 rounded-full bg-sky-300/15 blur-lg pointer-events-none"></div>
@@ -109,7 +106,6 @@
       </svg>
     </section>
 
-    <!-- 상단 요약 카드 & 랜덤 뽑기 -->
     <section class="px-4 -mt-2 relative z-10">
       <div class="bg-white rounded-3xl p-3.5 shadow-md shadow-sky-900/5 border border-sky-100">
         <div class="grid grid-cols-4 gap-1.5" id="summaryChips"></div>
@@ -127,7 +123,6 @@
       </div>
     </section>
 
-    <!-- 검색 및 업종 필터 -->
     <section class="px-4 pt-4">
       <div class="relative">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0077b6] text-base">🔍</span>
@@ -135,18 +130,16 @@
           type="text"
           id="searchInput"
           oninput="handleSearch()"
-          placeholder="무엇을 찾으세요? (예: 브런치, 파스타, 삼겹살, 커피, 약국)"
+          placeholder="무엇을 찾으세요? (예: 짜장면, 짬뽕, 삼겹살, 커피, 약국)"
           class="w-full bg-white border-2 border-sky-200/80 focus:border-[#0077b6] rounded-full pl-10 pr-9 py-2.5 text-[13px] font-medium text-slate-900 placeholder:text-slate-400 outline-none shadow-xs transition"
         />
         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sky-100 text-[#0077b6] text-xs items-center justify-center font-bold">✕</button>
       </div>
 
-      <!-- 세분화된 13개 카테고리 그리드 (모바일 4열 배치) -->
       <div class="grid grid-cols-4 gap-1.5 mt-3.5" id="categoryGrid"></div>
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 pb-1" id="facilityFilters"></div>
     </section>
 
-    <!-- 결과 리스트 헤더 -->
     <div class="px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <h2 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
@@ -166,14 +159,12 @@
       </select>
     </div>
 
-    <!-- 매장 카드 리스트 -->
     <main id="storeList" class="px-4 space-y-3">
       <div class="bg-white rounded-3xl p-8 text-center border border-sky-100 text-sky-700/60 text-sm font-medium">
         지중해마을 상가 정보를 불러오는 중입니다... 🌊
       </div>
     </main>
 
-    <!-- 하단 퀵 안내 바 -->
     <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-4 flex items-center justify-between pointer-events-none z-20">
       <div class="flex gap-1.5 pointer-events-auto shadow-lg shadow-sky-950/20 rounded-full bg-[#023e8a]/95 backdrop-blur-xs p-1.5 border border-sky-400/30">
         <button id="navNoticeBtn" onclick="openInfoModal('notice')" class="text-white text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-white/15 transition">🏛️ 상가안내</button>
@@ -186,7 +177,6 @@
     </div>
   </div>
 
-  <!-- 매장 상세 & 사장님 수정 모달 -->
   <div id="detailModal" class="fixed inset-0 bg-[#023e8a]/50 backdrop-blur-[3px] hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'detailModal')">
     <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-pop max-h-[90vh] overflow-y-auto border-t-4 border-[#0077b6]">
       <div class="w-10 h-1 bg-sky-200 rounded-full mx-auto mb-4 sm:hidden"></div>
@@ -194,7 +184,6 @@
     </div>
   </div>
 
-  <!-- 랜덤 뽑기 & 안내 모달 -->
   <div id="infoModal" class="fixed inset-0 bg-[#023e8a]/50 backdrop-blur-[3px] hidden items-center justify-center z-50 p-4" onclick="closeModalOnBackdrop(event, 'infoModal')">
     <div class="bg-white w-full max-w-[420px] rounded-3xl p-5 shadow-2xl animate-pop border-t-4 border-[#0096c7] max-h-[88vh] overflow-y-auto">
       <div id="infoModalContent"></div>
@@ -220,7 +209,7 @@
         randomSub: '지중해마을 골목 산책 중 고민될 때!',
         randomTitle: '오늘 어디 가지? 랜덤 매장 뽑기',
         randomBtn: '뽑기 ›',
-        searchPlaceholder: '무엇을 찾으세요? (예: 브런치, 파스타, 삼겹살, 커피, 약국)',
+        searchPlaceholder: '무엇을 찾으세요? (예: 짜장면, 짬뽕, 삼겹살, 커피, 약국)',
         allStoresHeading: '전체 매장',
         unit: '곳',
         reset: '초기화 ✕',
@@ -249,19 +238,9 @@
         navBenefit: '🎁 온누리혜택',
         summary: ['전체 상가', '음식점', '치킨·주점', '카페·디저트'],
         cats: {
-          all: '전체보기',
-          food: '음식점',
-          chicken: '치킨',
-          pub: '주점',
-          cafe: '카페',
-          dessert: '디저트',
-          mart: '마트',
-          tteok: '떡',
-          bakery: '빵',
-          beauty: '뷰티',
-          pharmacy: '약국',
-          life: '생활',
-          edu: '학원·교육'
+          all: '전체보기', food: '음식점', chicken: '치킨', pub: '주점',
+          cafe: '카페', dessert: '디저트', mart: '마트', tteok: '떡',
+          bakery: '빵', beauty: '뷰티', pharmacy: '약국', life: '생활', edu: '학원·교육'
         },
         facs: { openNow: '지금 영업중', group: '단체석 완비', parking: '주차 가능', res: '예약 가능', trapalace: '트라팰리스상가' },
         shareCopied: '매장 공유 링크가 복사되었습니다!\n카카오톡이나 메시지에 붙여넣어 공유해 보세요:'
@@ -275,7 +254,7 @@
         randomSub: 'Strolling through the village?',
         randomTitle: 'Random Store Picker',
         randomBtn: 'Pick ›',
-        searchPlaceholder: 'Search items or stores (e.g. Brunch, Pasta, BBQ, Coffee)',
+        searchPlaceholder: 'Search items or stores (e.g. Jajangmyeon, BBQ, Coffee)',
         allStoresHeading: 'All Stores',
         unit: ' stores',
         reset: 'Reset ✕',
@@ -304,19 +283,9 @@
         navBenefit: '🎁 Voucher',
         summary: ['All Stores', 'Restaurants', 'Chicken & Pub', 'Cafe & Dessert'],
         cats: {
-          all: 'All',
-          food: 'Restaurants',
-          chicken: 'Chicken',
-          pub: 'Pub & Bar',
-          cafe: 'Cafe',
-          dessert: 'Dessert',
-          mart: 'Mart',
-          tteok: 'Rice Cake',
-          bakery: 'Bakery',
-          beauty: 'Beauty',
-          pharmacy: 'Pharmacy',
-          life: 'Living',
-          edu: 'Academy'
+          all: 'All', food: 'Restaurants', chicken: 'Chicken', pub: 'Pub & Bar',
+          cafe: 'Cafe', dessert: 'Dessert', mart: 'Mart', tteok: 'Rice Cake',
+          bakery: 'Bakery', beauty: 'Beauty', pharmacy: 'Pharmacy', life: 'Living', edu: 'Academy'
         },
         facs: { openNow: 'Open Now', group: 'Group Seats', parking: 'Parking', res: 'Reservation', trapalace: 'TraPalace' },
         shareCopied: 'Store link copied to clipboard!\nPaste it into KakaoTalk or messages to share:'
@@ -330,7 +299,7 @@
         randomSub: '地中海村の散策中に迷ったら！',
         randomTitle: '今日どこ行く？ランダム店舗選び',
         randomBtn: '選ぶ ›',
-        searchPlaceholder: '何をお探しですか？（例：ブランチ、パスタ、焼肉、カフェ）',
+        searchPlaceholder: '何をお探しですか？（例：ジャージャー麺、焼肉、カフェ）',
         allStoresHeading: '全店舗',
         unit: '店舗',
         reset: 'リセット ✕',
@@ -359,19 +328,9 @@
         navBenefit: '🎁 商品券特典',
         summary: ['全店舗', '飲食店', 'チキン・酒場', 'カフェ・甘味'],
         cats: {
-          all: 'すべて',
-          food: '飲食店',
-          chicken: 'チキン',
-          pub: '酒場・バー',
-          cafe: 'カフェ',
-          dessert: 'デザート',
-          mart: 'マート',
-          tteok: '餅・和菓子',
-          bakery: 'パン',
-          beauty: 'ビューティー',
-          pharmacy: '薬局',
-          life: '生活用品',
-          edu: '学院・教育'
+          all: 'すべて', food: '飲食店', chicken: 'チキン', pub: '酒場・バー',
+          cafe: 'カフェ', dessert: 'デザート', mart: 'マート', tteok: '餅・和菓子',
+          bakery: 'パン', beauty: 'ビューティー', pharmacy: '薬局', life: '生活用品', edu: '学院・教育'
         },
         facs: { openNow: '営業中', group: '団体席完備', parking: '駐車可能', res: '予約可能', trapalace: 'トラパレス' },
         shareCopied: '店舗の共有リンクをコピーしました！\nLINEやカカオトークに貼り付けて共有できます：'
@@ -385,7 +344,7 @@
         randomSub: '漫步地中海村不知道去哪家？',
         randomTitle: '今天去哪儿？随机抽取店铺',
         randomBtn: '抽取 ›',
-        searchPlaceholder: '想找什么？（例如：早午餐、意面、烤肉、咖啡、药店）',
+        searchPlaceholder: '想找什么？（例如：炸酱面、烤肉、咖啡、药店）',
         allStoresHeading: '全部店铺',
         unit: '家',
         reset: '重置 ✕',
@@ -414,26 +373,15 @@
         navBenefit: '🎁 优惠券福利',
         summary: ['全部商户', '美食餐厅', '炸鸡·酒馆', '咖啡·甜点'],
         cats: {
-          all: '全部',
-          food: '美食餐厅',
-          chicken: '炸鸡',
-          pub: '酒馆',
-          cafe: '咖啡',
-          dessert: '甜点',
-          mart: '超市',
-          tteok: '年糕',
-          bakery: '面包',
-          beauty: '美容美发',
-          pharmacy: '药店',
-          life: '生活服务',
-          edu: '培训·教育'
+          all: '全部', food: '美食餐厅', chicken: '炸鸡', pub: '酒馆',
+          cafe: '咖啡', dessert: '甜点', mart: '超市', tteok: '年糕',
+          bakery: '面包', beauty: '美容美发', pharmacy: '药店', life: '生活服务', edu: '培训·教育'
         },
         facs: { openNow: '营业中', group: '团体包间', parking: '可停车', res: '可预约', trapalace: 'TraPalace商街' },
         shareCopied: '已复制店铺分享链接！\n可直接粘贴到微信或KakaoTalk分享：'
       }
     };
 
-    // 세분화된 13개 카테고리 메타데이터
     const CATEGORY_META = [
       { key: 'all', icon: '🏛️' },
       { key: 'food', icon: '🍽️' },
@@ -473,32 +421,59 @@
       edu: { bar: 'bg-[#3b82f6]', iconBg: 'bg-[#eff6ff] border-[#bfdbfe]', tagBg: 'bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]', catText: 'text-[#1d4ed8]' }
     };
 
-    // 기존 시트 데이터(통합 카테고리)를 세분화된 키로 자연스럽게 매핑해주는 보정 함수
-    function normalizeStoreCategory(store) {
-      const text = `${store.catLabel || ''} ${store.subTag || ''} ${store.name || ''}`;
-      if (store.catKey === 'pub') {
-        if (/치킨|통닭|닭강정/.test(text) && !/호프|포차|이자카야|주점|맥주|와인|바/.test(text)) {
-          return 'chicken';
-        }
-        return 'pub';
+    // ✨ 상호명 및 한줄소개/키워드를 분석해 알맞은 아이콘을 자동으로 부여하는 스마트 함수
+    function getSmartStoreIcon(store) {
+      const text = `${store.name || ''} ${store.subTag || ''} ${store.keywords || ''}`.toLowerCase();
+
+      // 1. 고기·구이류
+      if (/삼겹살|갈비|고기|구이|목살|한우|뒷고기|쪽갈비|막창|곱창|대창/.test(text)) {
+        if (/곱창|막창|대창/.test(text)) return '🔥';
+        if (/쪽갈비|등갈비/.test(text)) return '🍖';
+        return '🥩';
       }
-      if (store.catKey === 'cafe') {
-        if (/디저트|케이크|마카롱|아이스크림|젤라또|와플|크로플|타르트|도넛/.test(text) && !/커피|카페|에스프레소/.test(text)) {
-          return 'dessert';
-        }
-        return 'cafe';
+      // 2. 중식 (짜장면, 짬뽕, 탕수육 등)
+      if (/짜장|짬뽕|탕수육|중식|마라탕|마라샹궈|양꼬치|중화요리/.test(text)) {
+        if (/양꼬치/.test(text)) return '🍢';
+        return '🥟';
       }
-      if (store.catKey === 'mart') {
-        if (/떡|방앗간/.test(text)) return 'tteok';
-        if (/빵|베이커리|제과|파리바게뜨|뚜레쥬르/.test(text)) return 'bakery';
-        return 'mart';
+      // 3. 일식·회·초밥·어묵
+      if (/초밥|스시|회 |횟집|활어|매운탕|사케|어묵|오뎅/.test(text)) {
+        if (/어묵|오뎅/.test(text)) return '🍢';
+        if (/초밥|스시/.test(text)) return '🍣';
+        return '🐟';
       }
-      if (store.catKey === 'life') {
-        if (/약국/.test(text)) return 'pharmacy';
-        if (/뷰티|미용|헤어|네일|피부|에스테틱|왁싱|속눈썹/.test(text)) return 'beauty';
-        return 'life';
+      // 4. 한식·백반·찌개·족발·오리
+      if (/김치찌개|백반|국밥|보쌈|족발|찌개|불고기|오리|한식/.test(text)) {
+        if (/족발|보쌈/.test(text)) return '🍖';
+        if (/오리/.test(text)) return '🦆';
+        return '🍚';
       }
-      return CATEGORY_META.some(c => c.key === store.catKey) ? store.catKey : 'food';
+      // 5. 치킨·호프·주점
+      if (/치킨|통닭|닭강정/.test(text)) return '🍗';
+      if (/맥주|호프|포차|술집|이자카야|하이볼/.test(text)) return '🍺';
+      
+      // 6. 카페·디저트·베이커리·떡
+      if (/커피|카페|라떼|아메리카노/.test(text)) return '☕';
+      if (/아이스크림|디저트|케이크|마카롱/.test(text)) return '🍨';
+      if (/빵|베이커리|제과|파리바게뜨/.test(text)) return '🥐';
+      if (/떡|방앗간|답례떡/.test(text)) return '🍡';
+
+      // 7. 전문 업종 (뷰티, 약국, 부동산, 학원 등)
+      if (/안경/.test(text)) return '👓';
+      if (/꽃|플라워/.test(text)) return '💐';
+      if (/미용|헤어|살롱/.test(text)) return '💇';
+      if (/약국|의약품/.test(text)) return '💊';
+      if (/부동산|중개/.test(text)) return '🏠';
+      if (/학원|영어|미술|피아노|교육/.test(text)) return '📚';
+      if (/마사지|테라피|피로회복/.test(text)) return '💆';
+      if (/마트|식자재|유통/.test(text)) return '🛒';
+
+      const defaultIcons = {
+        food: '🍽️', chicken: '🍗', pub: '🍺', cafe: '☕',
+        dessert: '🍰', mart: '🛒', tteok: '🍡', bakery: '🥐',
+        beauty: '💄', pharmacy: '💊', life: '🌿', edu: '📚'
+      };
+      return defaultIcons[store.catKey] || store.icon || '🏛️';
     }
 
     function getBusinessStatus(hoursStr) {
@@ -567,12 +542,10 @@
         if (!response.ok) throw new Error('데이터 로드 실패');
         const rawData = await response.json();
         STORES_DATA = rawData.map(s => {
-          const normKey = normalizeStoreCategory(s);
-          const meta = CATEGORY_META.find(c => c.key === normKey);
+          const smartIcon = getSmartStoreIcon(s);
           return {
             ...s,
-            catKey: normKey,
-            icon: meta ? meta.icon : (s.icon || '🏛️')
+            icon: smartIcon
           };
         });
         initUI();
@@ -792,8 +765,7 @@
 
       listEl.innerHTML = filtered.map(store => {
         const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
-        const catObjForIcon = CATEGORY_META.find(c => c.key === store.catKey);
-        const storeIcon = catObjForIcon ? catObjForIcon.icon : (store.icon || '🏛️');
+        const storeIcon = getSmartStoreIcon(store);
         const subTag = store.subTag || t.cats[store.catKey] || store.catLabel;
         const localizedCatShort = (t.cats[store.catKey] || store.catLabel).split('·')[0].split(' ')[0];
         const status = getBusinessStatus(store.hours);
@@ -844,8 +816,7 @@
       if (!store) return;
       const t = I18N[currentLang];
       const style = CAT_STYLES[store.catKey] || CAT_STYLES.food;
-      const catObjForIcon = CATEGORY_META.find(c => c.key === store.catKey);
-      const storeIcon = catObjForIcon ? catObjForIcon.icon : (store.icon || '🏛️');
+      const storeIcon = getSmartStoreIcon(store);
       const mapQuery = encodeURIComponent('충남 아산시 ' + store.addr + ' ' + store.name);
       const status = getBusinessStatus(store.hours);
 
@@ -1009,7 +980,6 @@
       if (!store) return;
       const t = I18N.ko;
 
-      // 세분화된 12개 업종(전체보기 제외) 드롭다운 옵션 생성
       const categoryOptions = CATEGORY_META
         .filter(c => c.key !== 'all')
         .map(c => `<option value="${c.key}" ${store.catKey === c.key ? 'selected' : ''}>${c.icon} ${t.cats[c.key]}</option>`)
@@ -1226,8 +1196,7 @@
       if (candidates.length === 0) return;
       const pick = candidates[Math.floor(Math.random() * candidates.length)];
       const style = CAT_STYLES[pick.catKey] || CAT_STYLES.food;
-      const catObjForIcon = CATEGORY_META.find(c => c.key === pick.catKey);
-      const pickIcon = catObjForIcon ? catObjForIcon.icon : (pick.icon || '🧭');
+      const pickIcon = getSmartStoreIcon(pick);
       const status = getBusinessStatus(pick.hours);
 
       document.getElementById('infoModalContent').innerHTML = `
